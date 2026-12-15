@@ -32,8 +32,8 @@ const en: Dictionary = {
   about: {
     title: 'From academia to industry',
     paragraphs: [
-      'An idea proves its worth when it is built and tested. In the lab we turn university knowledge into systems that work in real conditions.',
-      'Students, faculty and researchers work together on every prototype, from design to validation. Industry and the community get useful solutions, and future engineers learn by solving real problems.',
+      'We develop solutions to specific problems in industry and society, from bridge crane monitoring to technical aids for people with reduced mobility.',
+      'We start from the problem, design the solution and turn it into a prototype that is built, tested and validated before it is put into practice.',
     ],
     facts: [
       { value: '1995', label: 'year founded, in San Cristóbal, Táchira, Venezuela' },

@@ -30,8 +30,8 @@ const es = {
   about: {
     title: 'De la academia a la industria',
     paragraphs: [
-      'Una idea demuestra su valor cuando se construye y se prueba. En el laboratorio convertimos el conocimiento de la universidad en sistemas que funcionan en condiciones reales.',
-      'Estudiantes, docentes e investigadores trabajan juntos en cada prototipo, desde el diseño hasta la validación. Así, la industria y la comunidad obtienen soluciones útiles, y los futuros ingenieros se forman resolviendo problemas reales.',
+      'Desarrollamos soluciones para problemas concretos de la industria y la sociedad, desde la monitorización de puentes grúa hasta ayudas técnicas para personas con movilidad reducida.',
+      'Partimos del problema, diseñamos la solución y la convertimos en un prototipo que se construye, se prueba y se valida antes de llevarlo a la práctica.',
     ],
     facts: [
       { value: '1995', label: 'año de creación, en San Cristóbal, Táchira, Venezuela' },
