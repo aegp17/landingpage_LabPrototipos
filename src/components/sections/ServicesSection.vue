@@ -9,15 +9,8 @@ const { locale, t } = useI18n()
 <template>
   <section id="servicios" class="section services">
     <div class="wrap">
-      <div class="top">
-        <div>
-          <h2>{{ t.services.title }}</h2>
-          <p class="lead">{{ t.services.lead }}</p>
-        </div>
-        <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn" @click="contactTopic = 'service'">
-          {{ t.services.cta }}
-        </router-link>
-      </div>
+      <h2>{{ t.services.title }}</h2>
+      <p class="lead">{{ t.services.lead }}</p>
       <div class="groups">
         <article v-for="g in t.services.groups" :key="g.title">
           <h3>{{ g.title }}</h3>
@@ -27,55 +20,63 @@ const { locale, t } = useI18n()
           </ul>
         </article>
       </div>
+      <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn" @click="contactTopic = 'service'">
+        {{ t.services.cta }}
+      </router-link>
     </div>
   </section>
 </template>
 
 <style scoped>
 .services {
-  background: #f3d3b0;
+  background: var(--navy);
+  color: var(--surface);
 }
 
-.top {
+.lead {
+  color: var(--mist);
+}
+
+.btn {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
+  width: fit-content;
+  margin: clamp(2.4rem, 5vw, 3.6rem) auto 0;
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.btn:hover {
+  background: var(--mist);
+}
+
+.btn:focus-visible {
+  outline-color: var(--surface);
 }
 
 .groups {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 2.4rem;
-}
-
-article {
-  padding: 1.5rem 1.4rem 1.7rem;
-  border-radius: 16px;
-  background: var(--surface);
+  gap: 2.4rem clamp(1.2rem, 3vw, 2.4rem);
+  margin-top: clamp(2.4rem, 5vw, 3.6rem);
 }
 
 h3 {
-  font-family: var(--serif);
   font-size: 1.5rem;
-  line-height: 1.15;
 }
 
 article > p {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-li {
-  padding-block: 0.6rem;
-  border-top: 1px solid var(--line);
-  line-height: 1.4;
+  margin-top: 0.2rem;
+  color: var(--sky);
 }
 
 ul {
-  margin-top: 1rem;
+  margin-top: 1.2rem;
+}
+
+li {
+  padding-block: 0.7rem;
+  border-top: 1px solid #33497f;
+  line-height: 1.4;
 }
 
 @media (max-width: 1000px) {

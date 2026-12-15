@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CtaBar from './CtaBar.vue'
 import { useI18n } from '../../i18n'
 
 const { t } = useI18n()
@@ -20,43 +21,60 @@ const { t } = useI18n()
           </div>
         </article>
       </div>
+      <CtaBar :text="t.research.cta.text" :action="t.research.cta.action" topic="service" />
     </div>
   </section>
 </template>
 
 <style scoped>
+.section {
+  padding-top: 0;
+}
+
 .lines {
-  margin-top: 2.2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 article {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
-  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
-  padding-block: 1.9rem;
-  border-top: 1px solid #d9c7b1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border-radius: var(--radius);
+  background: var(--ice);
+}
+
+article > p {
+  color: var(--muted);
+}
+
+article > div {
+  margin-top: auto;
+  padding-top: 0.6rem;
 }
 
 h3 {
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  line-height: 1.1;
+  font-size: 1.5rem;
 }
 
 h4 {
-  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--accent);
 }
 
 li {
-  margin-top: 0.45rem;
+  padding-block: 0.3rem;
   line-height: 1.4;
 }
 
-@media (max-width: 860px) {
-  article {
+@media (max-width: 760px) {
+  .lines {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.8rem;
   }
 }
 </style>

@@ -3,6 +3,10 @@ import { CONTACT_EMAIL } from '../../content/lab'
 import { useI18n } from '../../i18n'
 
 const { t } = useI18n()
+
+function applyUrl(title: string): string {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${t.value.join.applySubject}: ${title}`)}`
+}
 </script>
 
 <template>
@@ -21,6 +25,7 @@ const { t } = useI18n()
             <dt>{{ t.join.labels.how }}</dt>
             <dd>{{ o.how }}</dd>
           </dl>
+          <a class="btn" :href="applyUrl(o.title)" :aria-label="`${t.join.apply}: ${o.title}`">{{ t.join.apply }}</a>
         </article>
       </div>
       <p class="send">
@@ -31,36 +36,52 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
+.section {
+  background: var(--ice);
+}
+
 .openings {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem clamp(1.2rem, 3vw, 2.4rem);
-  margin-top: 2.2rem;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 article {
-  padding-top: 1.2rem;
-  border-top: 3px solid var(--sage);
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 h3 {
-  font-family: var(--serif);
   font-size: 1.5rem;
 }
 
 dt {
-  margin-top: 0.9rem;
-  font-weight: 600;
+  margin-top: 1rem;
+  font-weight: 650;
 }
 
 dd {
   line-height: 1.45;
+  color: var(--muted);
+}
+
+.btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+dl {
+  margin-bottom: 1.6rem;
 }
 
 .send {
-  max-width: 46rem;
-  margin-top: 2.4rem;
-  font-size: 1.1rem;
+  max-width: 40rem;
+  margin: 2rem auto 0;
+  text-align: center;
 }
 
 @media (max-width: 860px) {

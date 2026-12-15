@@ -2,11 +2,12 @@ const es = {
   meta: {
     title: 'Laboratorio de Prototipos | UNET',
     description:
-      'Diseño mecánico, electrónica, robótica y prototipado en la Universidad Nacional Experimental del Táchira. Servicios, proyectos conjuntos y semilleros de investigación en San Cristóbal, Venezuela.',
+      'Diseño mecánico, electrónica, robótica y prototipado en la Universidad Nacional Experimental del Táchira. Servicios, proyectos conjuntos y semilleros de investigación en San Cristóbal, Táchira, Venezuela.',
     notFoundTitle: 'Página no encontrada | Laboratorio de Prototipos',
   },
   header: {
     brand: 'Laboratorio de Prototipos',
+    cta: 'Cuéntanos tu idea',
     switchTo: 'English',
     switchLabel: 'Ver el sitio en inglés',
     menu: 'Menú',
@@ -18,17 +19,14 @@ const es = {
       alianzas: 'Alianzas',
       equipo: 'Equipo',
       unete: 'Únete',
-      contacto: 'Contacto',
     },
   },
   hero: {
     eyebrow: 'Universidad Nacional Experimental del Táchira',
     title: 'Laboratorio de Prototipos',
-    lead: 'Diseñamos, construimos y probamos prototipos mecánicos, electrónicos y robóticos con estudiantes, docentes e investigadores.',
-    doors: {
-      service: { title: 'Necesito un servicio', text: 'Diseño mecánico, automatización, robótica y mecanizado' },
-      partner: { title: 'Quiero apoyar o colaborar', text: 'Proyectos conjuntos de investigación y desarrollo' },
-    },
+    lead: 'Haz realidad tu prototipo. Diseñamos, construimos y probamos soluciones mecánicas, electrónicas y robóticas con estudiantes, docentes e investigadores.',
+    service: 'Solicitar un servicio',
+    partner: 'Apoyar un proyecto',
   },
   about: {
     title: 'Del aula al prototipo',
@@ -37,13 +35,15 @@ const es = {
       'El laboratorio ofrece un espacio donde estudiantes, docentes e investigadores diseñan, construyen, prueban y validan prototipos, y desarrollan proyectos de investigación y vinculación. Así se fortalecen las competencias prácticas de los futuros ingenieros y se generan soluciones útiles para la academia, la industria y la comunidad.',
     ],
     facts: [
-      { value: '1995', label: 'año de creación, en San Cristóbal' },
+      { value: '1995', label: 'año de creación, en San Cristóbal, Táchira, Venezuela' },
       { value: '4', label: 'líneas de investigación' },
       { value: '4', label: 'proyectos en marcha' },
     ],
+    cta: 'Descubre nuestros proyectos',
   },
   research: {
-    title: 'Qué investigamos',
+    title: 'Investigación que se convierte en máquinas',
+    cta: { text: '¿Tienes un reto técnico en alguna de estas áreas?', action: 'Plantéanos tu reto' },
     related: 'Trabajos asociados',
     lines: [
       {
@@ -70,6 +70,7 @@ const es = {
   },
   projects: {
     title: 'Proyectos en marcha',
+    cta: { text: 'Tu apoyo puede llevar uno de estos proyectos más lejos.', action: 'Apoyar un proyecto' },
     lead: 'Los cuatro cuentan con financiamiento del Decanato de Investigación de la UNET.',
     items: [
       {
@@ -96,6 +97,7 @@ const es = {
   },
   results: {
     title: 'Lo que hemos construido',
+    cta: { text: 'El próximo prototipo puede ser el tuyo.', action: 'Empezar mi prototipo' },
     paper: 'Leer el artículo',
     developments: {
       lazaro: { title: 'Robot Lázaro', text: 'Robot móvil con un brazo que hace contacto con el suelo para avanzar por terrenos irregulares.' },
@@ -106,8 +108,8 @@ const es = {
     publicationsTitle: 'Publicaciones recientes',
   },
   services: {
-    title: 'Servicios',
-    lead: 'Para empresas, instituciones y emprendedores que necesitan diseñar, automatizar o fabricar.',
+    title: 'De tu idea a la pieza terminada',
+    lead: 'Diseñamos, automatizamos y fabricamos para empresas, instituciones y emprendedores.',
     groups: [
       { title: 'Diseño mecánico', kind: 'Asesoría', items: ['Análisis de esfuerzos', 'Síntesis de mecanismos', 'Diseño de máquinas', 'Digitalización de planos'] },
       {
@@ -122,28 +124,34 @@ const es = {
       },
       { title: 'Mecanizado', kind: 'Taller', items: ['Torno', 'Fresadora', 'Cepilladora'] },
     ],
-    cta: 'Pedir un servicio',
+    cta: 'Solicitar un servicio',
   },
   partners: {
-    title: 'Apoya o investiga con nosotros',
+    title: 'Impulsa la tecnología que se hace en el Táchira',
     ways: [
       {
         title: 'Apoya un proyecto en marcha',
         text: '¿Te interesa financiar uno de nuestros proyectos o llevarlo a un caso real? Escríbenos y lo conversamos.',
+        action: 'Apoyar un proyecto',
       },
       {
         title: 'Propón un proyecto conjunto',
         text: 'Desarrollamos proyectos conjuntos de diseño mecánico, robótica y automatización con la academia, la industria y la comunidad.',
+        action: 'Proponer un proyecto',
       },
     ],
-    cta: 'Hablemos de un proyecto',
   },
   team: {
-    title: 'Equipo',
+    title: 'El equipo detrás de cada prototipo',
+    pending: 'Bio en construcción.',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    cta: { text: 'Pon a este equipo a trabajar en tu proyecto.', action: 'Hablar con el equipo' },
     people: {
       jesus: {
         role: 'Responsable del laboratorio',
         bio: 'Ingeniero mecánico con maestría en ingeniería electrónica, ambas por la UNET, y doctorado en ingeniería mecatrónica por la Universidad de Málaga (España). Es profesor del núcleo de diseño mecánico, donde dicta Diseño Mecánico II e Introducción a la Robótica. Tiene 50 artículos publicados en revistas y memorias de congresos. Su investigación se centra en la robótica móvil, el diseño mecánico y, recientemente, la inteligencia artificial.',
+        tags: ['Robótica móvil', 'Diseño mecánico', 'Mecatrónica', 'Electrónica', 'Inteligencia artificial', 'Docencia'],
       },
       franklyn: { role: 'Investigador' },
       marcel: { role: 'Investigador' },
@@ -156,7 +164,9 @@ const es = {
     },
   },
   join: {
-    title: 'Únete',
+    title: 'Fórmate construyendo',
+    apply: 'Postularme',
+    applySubject: 'Postulación',
     lead: 'Para estudiantes de la UNET con índice académico mayor que 6,0.',
     labels: { who: 'Quiénes', when: 'Plazo', how: 'Qué enviar' },
     openings: [
@@ -183,16 +193,17 @@ const es = {
     other: '¿No encajas en ninguna? Envía una carta de motivación al mismo correo.',
   },
   contact: {
-    title: 'Escríbenos',
+    title: 'Cuéntanos tu idea',
+    lead: 'Dinos qué quieres diseñar, automatizar, fabricar o investigar, y empezamos a conversar.',
     person: 'Responsable',
     email: 'Correo',
     address: 'Dirección',
-    addressLines: ['Campus UNET, edificio C (sótano)', 'Av. Universidad, Paramillo', 'San Cristóbal, Venezuela'],
+    addressLines: ['Campus UNET, edificio C (sótano)', 'Av. Universidad, Paramillo', 'San Cristóbal, Táchira, Venezuela'],
     map: 'Ver la UNET en el mapa',
     social: 'Redes',
     form: {
       topic: 'Motivo',
-      topics: { service: 'Necesito un servicio', partner: 'Quiero apoyar o colaborar', join: 'Quiero unirme al laboratorio', other: 'Otro' },
+      topics: { service: 'Quiero solicitar un servicio', partner: 'Quiero apoyar o proponer un proyecto', join: 'Quiero unirme al laboratorio', other: 'Otro' },
       name: 'Nombre',
       email: 'Correo',
       organization: 'Empresa o institución (opcional)',
@@ -207,7 +218,7 @@ const es = {
   },
   footer: {
     university: 'Universidad Nacional Experimental del Táchira',
-    place: 'San Cristóbal, Venezuela',
+    place: 'San Cristóbal, Táchira, Venezuela',
     funding: 'Con financiamiento del Decanato de Investigación de la UNET.',
     license: 'Contenido bajo licencia',
     updated: 'Última actualización:',

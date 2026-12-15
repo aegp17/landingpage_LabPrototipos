@@ -30,8 +30,8 @@ const updated = computed(() =>
 <style scoped>
 .footer {
   padding-block: 2.5rem;
-  background: var(--ink);
-  color: #d9cbbb;
+  background: var(--navy);
+  color: var(--mist);
   font-size: 0.95rem;
 }
 

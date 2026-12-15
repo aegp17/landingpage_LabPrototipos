@@ -4,11 +4,12 @@ const en: Dictionary = {
   meta: {
     title: 'Laboratorio de Prototipos | UNET',
     description:
-      'Mechanical design, electronics, robotics and prototyping at the Universidad Nacional Experimental del Táchira. Services, joint projects and student research groups in San Cristóbal, Venezuela.',
+      'Mechanical design, electronics, robotics and prototyping at the Universidad Nacional Experimental del Táchira. Services, joint projects and student research groups in San Cristóbal, Táchira, Venezuela.',
     notFoundTitle: 'Page not found | Laboratorio de Prototipos',
   },
   header: {
     brand: 'Laboratorio de Prototipos',
+    cta: 'Tell us your idea',
     switchTo: 'Español',
     switchLabel: 'View the site in Spanish',
     menu: 'Menu',
@@ -20,17 +21,14 @@ const en: Dictionary = {
       alianzas: 'Partners',
       equipo: 'Team',
       unete: 'Join us',
-      contacto: 'Contact',
     },
   },
   hero: {
     eyebrow: 'Universidad Nacional Experimental del Táchira',
     title: 'Laboratorio de Prototipos',
-    lead: 'We design, build and test mechanical, electronic and robotic prototypes with students, faculty and researchers.',
-    doors: {
-      service: { title: 'I need a service', text: 'Mechanical design, automation, robotics and machining' },
-      partner: { title: 'I want to support or collaborate', text: 'Joint research and development projects' },
-    },
+    lead: 'Bring your prototype to life. We design, build and test mechanical, electronic and robotic solutions with students, faculty and researchers.',
+    service: 'Request a service',
+    partner: 'Support a project',
   },
   about: {
     title: 'From the classroom to the prototype',
@@ -39,13 +37,15 @@ const en: Dictionary = {
       'The lab offers a place where students, faculty and researchers design, build, test and validate prototypes, and carry out research and outreach projects. This strengthens the practical skills of future engineers and produces solutions that are useful to academia, industry and the community.',
     ],
     facts: [
-      { value: '1995', label: 'year founded, in San Cristóbal' },
+      { value: '1995', label: 'year founded, in San Cristóbal, Táchira, Venezuela' },
       { value: '4', label: 'research lines' },
       { value: '4', label: 'projects under way' },
     ],
+    cta: 'Discover our projects',
   },
   research: {
-    title: 'What we research',
+    title: 'Research that becomes machines',
+    cta: { text: 'Facing a technical challenge in one of these areas?', action: 'Bring us your challenge' },
     related: 'Related work',
     lines: [
       {
@@ -72,6 +72,7 @@ const en: Dictionary = {
   },
   projects: {
     title: 'Projects under way',
+    cta: { text: 'Your support can take one of these projects further.', action: 'Support a project' },
     lead: 'All four are funded by the UNET Research Office (Decanato de Investigación).',
     items: [
       {
@@ -98,6 +99,7 @@ const en: Dictionary = {
   },
   results: {
     title: 'What we have built',
+    cta: { text: 'The next prototype could be yours.', action: 'Start my prototype' },
     paper: 'Read the paper',
     developments: {
       lazaro: { title: 'Lázaro robot', text: 'A mobile robot with an arm that makes contact with the ground to move over uneven terrain.' },
@@ -108,8 +110,8 @@ const en: Dictionary = {
     publicationsTitle: 'Recent publications',
   },
   services: {
-    title: 'Services',
-    lead: 'For companies, institutions and entrepreneurs who need to design, automate or manufacture.',
+    title: 'From your idea to the finished part',
+    lead: 'We design, automate and manufacture for companies, institutions and entrepreneurs.',
     groups: [
       { title: 'Mechanical design', kind: 'Advice', items: ['Stress analysis', 'Mechanism synthesis', 'Machine design', 'Digitisation of drawings'] },
       {
@@ -127,25 +129,31 @@ const en: Dictionary = {
     cta: 'Request a service',
   },
   partners: {
-    title: 'Support us or do research with us',
+    title: 'Drive the technology made in Táchira',
     ways: [
       {
         title: 'Support a project under way',
         text: 'Interested in funding one of our projects or taking it to a real case? Write to us and let’s talk.',
+        action: 'Support a project',
       },
       {
         title: 'Propose a joint project',
         text: 'We carry out joint projects in mechanical design, robotics and automation with academia, industry and the community.',
+        action: 'Propose a project',
       },
     ],
-    cta: 'Let’s talk about a project',
   },
   team: {
-    title: 'Team',
+    title: 'The team behind every prototype',
+    pending: 'Bio under construction.',
+    previous: 'Previous',
+    next: 'Next',
+    cta: { text: 'Put this team to work on your project.', action: 'Talk to the team' },
     people: {
       jesus: {
         role: 'Head of the laboratory',
         bio: 'Mechanical engineer with a master’s degree in electronic engineering, both from UNET, and a PhD in mechatronic engineering from the University of Málaga (Spain). Teaches Mechanical Design II and Introduction to Robotics in the mechanical design unit. Author of 50 articles in journals and conference proceedings. Research focuses on mobile robotics, mechanical design and, more recently, artificial intelligence.',
+        tags: ['Mobile robotics', 'Mechanical design', 'Mechatronics', 'Electronics', 'Artificial intelligence', 'Teaching'],
       },
       franklyn: { role: 'Researcher' },
       marcel: { role: 'Researcher' },
@@ -158,7 +166,9 @@ const en: Dictionary = {
     },
   },
   join: {
-    title: 'Join us',
+    title: 'Learn by building',
+    apply: 'Apply',
+    applySubject: 'Application',
     lead: 'For UNET students with a grade average above 6.0.',
     labels: { who: 'Who', when: 'Deadline', how: 'What to send' },
     openings: [
@@ -185,16 +195,17 @@ const en: Dictionary = {
     other: 'None of these fit? Send a cover letter to the same address.',
   },
   contact: {
-    title: 'Write to us',
+    title: 'Tell us your idea',
+    lead: 'Tell us what you want to design, automate, manufacture or research, and we start talking.',
     person: 'Head of the lab',
     email: 'Email',
     address: 'Address',
-    addressLines: ['UNET campus, building C (basement)', 'Av. Universidad, Paramillo', 'San Cristóbal, Venezuela'],
+    addressLines: ['UNET campus, building C (basement)', 'Av. Universidad, Paramillo', 'San Cristóbal, Táchira, Venezuela'],
     map: 'See UNET on the map',
     social: 'Social media',
     form: {
       topic: 'Subject',
-      topics: { service: 'I need a service', partner: 'I want to support or collaborate', join: 'I want to join the lab', other: 'Something else' },
+      topics: { service: 'I want to request a service', partner: 'I want to support or propose a project', join: 'I want to join the lab', other: 'Something else' },
       name: 'Name',
       email: 'Email',
       organization: 'Company or institution (optional)',
@@ -209,7 +220,7 @@ const en: Dictionary = {
   },
   footer: {
     university: 'Universidad Nacional Experimental del Táchira',
-    place: 'San Cristóbal, Venezuela',
+    place: 'San Cristóbal, Táchira, Venezuela',
     funding: 'Funded by the UNET Research Office (Decanato de Investigación).',
     license: 'Content licensed under',
     updated: 'Last updated:',

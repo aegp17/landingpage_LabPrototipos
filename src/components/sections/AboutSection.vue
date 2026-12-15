@@ -1,84 +1,83 @@
 <script setup lang="ts">
 import { useI18n } from '../../i18n'
+import { homePath } from '../../seo/site'
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
 </script>
 
 <template>
-  <section class="section about">
-    <div class="wrap grid">
+  <section class="section">
+    <div class="wrap">
       <h2>{{ t.about.title }}</h2>
-      <div class="text">
-        <p v-for="p in t.about.paragraphs" :key="p">{{ p }}</p>
-      </div>
+      <p class="first">{{ t.about.paragraphs[0] }}</p>
+      <p class="second">{{ t.about.paragraphs[1] }}</p>
       <dl class="facts">
         <div v-for="f in t.about.facts" :key="f.label">
           <dt>{{ f.label }}</dt>
           <dd>{{ f.value }}</dd>
         </div>
       </dl>
+      <router-link :to="{ path: homePath(locale), hash: '#proyectos' }" class="btn">{{ t.about.cta }}</router-link>
     </div>
   </section>
 </template>
 
 <style scoped>
-.about {
-  border-top: 1px solid var(--line);
-  background: var(--surface);
+.wrap {
+  text-align: center;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+.first {
+  max-width: 44rem;
+  margin: 1.6rem auto 0;
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
-.text {
-  display: grid;
-  gap: 1rem;
-  font-size: 1.12rem;
+.second {
+  max-width: 44rem;
+  margin: 1.1rem auto 0;
+  color: var(--muted);
+  text-wrap: pretty;
 }
 
 .facts {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
-  margin-top: 1.5rem;
-  padding-top: 1.8rem;
-  border-top: 1px solid var(--line);
+  max-width: 60rem;
+  margin: clamp(2.6rem, 6vw, 4.2rem) auto;
 }
 
 .facts div {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
 }
 
 dd {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-stretch: 106%;
+  font-weight: 650;
+  font-size: clamp(2.6rem, 7vw, 5rem);
   line-height: 1;
+  letter-spacing: -0.04em;
   color: var(--accent);
 }
 
 dt {
-  margin-top: 0.4rem;
+  max-width: 15rem;
+  margin: 0.7rem auto 0;
   color: var(--muted);
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
-@media (max-width: 760px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+@media (max-width: 560px) {
   .facts {
-    gap: 1rem;
-  }
-
-  dt {
-    font-size: 0.92rem;
-    line-height: 1.35;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
 }
 </style>

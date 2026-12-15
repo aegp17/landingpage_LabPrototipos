@@ -27,11 +27,13 @@ Work lands on `develop` and reaches `main` through a pull request; a push to `ma
 - `src/router/routes.ts` — `/es/` and `/en/` render `pages/Home.vue`; `/`, `/es` and `/en` redirect; everything else renders `pages/NotFound.vue`.
 - `vite.config.ts` — `includedRoutes` lists the prerendered paths. `onFinished` patches `dist/index.html` with a meta refresh and canonical pointing at `/es/`, because vite-ssg leaves the root as an empty SPA shell.
 - `src/components/layout/` — `AppHeader` (logo, section links, language switch, collapsible menu under 1000 px) and `AppFooter`.
-- `src/components/sections/` — one component per section, composed in order by `pages/Home.vue`: hero with two doors (service / partner), about, research, projects, results, services, partners, team, join, contact. Section ids are Spanish in both locales (`SectionId` in `src/content/lab.ts`).
-- `src/components/scene/WorkbenchScene.vue` — the animated workbench (cat, mug, cricket). Its bottom edge must touch the next section: that edge is the floor the mug bounces on.
+- `src/components/sections/` — one component per section, composed in order by `pages/Home.vue`: hero with two actions (service / partner), about, research, projects, results, services, partners, team, join, contact. Section ids are Spanish in both locales (`SectionId` in `src/content/lab.ts`).
+- `src/lib/molecules.ts` — canvas animation behind the hero: drifting nodes that every ~21 s gather into the outline of Ocho, Angel's dog (`src/lib/dog.ts`, traced from a photo), and the word "Ocho" floating for 3 s at random. Keep it faint. It draws the outline over the hero's `.stage` element, stops off-screen and is a still frame under `prefers-reduced-motion`.
 - `src/components/illustrations/DevelopmentArt.vue` and `src/components/brand/LabLogo.vue` — inline SVG, no external images.
 - `src/content/lab.ts` — language-neutral data: emails, links, DOIs, ORCIDs, people, publications, last-updated date. DOIs and ORCIDs were checked against Crossref and ORCID; check any new one.
-- `src/composables.ts` — `contactTopic`, shared so that the doors and buttons preselect the subject in the contact form.
+- `src/components/sections/CtaBar.vue` — sentence plus button used to close a section. `TeamSection.vue` is a native scroll-snap carousel; people without `bio` in the dictionaries show `team.pending`.
+- `src/style.css` — palette tokens (blues and white only), Archivo as the single typeface, centred headings.
+- `src/composables.ts` — `contactTopic`, shared so that every call to action preselects the subject in the contact form.
 - `src/i18n/` — `useI18n()` derives the locale from the route path (`/en/…` is English, anything else Spanish). `es.ts` defines the `Dictionary` type and `en.ts` must satisfy it, so both dictionaries keep the same keys. All user-facing copy comes from the dictionaries; do not hardcode strings in components.
 - `src/seo/` — `site.ts` holds `SITE_URL`, `INDEXABLE` and path helpers; `head.ts` exposes `useRouteHead()`, which sets title, description, canonical, hreflang (`es`, `en`, `x-default` → `es`), Open Graph and the robots meta for a page.
 

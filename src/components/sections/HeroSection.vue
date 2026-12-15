@@ -1,32 +1,44 @@
 <script setup lang="ts">
-import WorkbenchScene from '../scene/WorkbenchScene.vue'
+import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 import { contactTopic } from '../../composables'
 import { useI18n } from '../../i18n'
+import { startMolecules } from '../../lib/molecules'
 import { homePath } from '../../seo/site'
 
 const { locale, t } = useI18n()
+const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
+const stage = useTemplateRef<HTMLElement>('stage')
+const copy = useTemplateRef<HTMLElement>('copy')
+let stop = () => {}
+
+onMounted(() => {
+  if (canvas.value && stage.value && copy.value) {
+    stop = startMolecules(canvas.value, stage.value, [copy.value])
+  }
+})
+
+onBeforeUnmount(() => stop())
 </script>
 
 <template>
   <section class="hero">
+    <canvas ref="canvas" class="molecules" aria-hidden="true"></canvas>
     <div class="wrap inner">
-      <div class="copy">
+      <div ref="copy" class="copy">
         <p class="eyebrow">{{ t.hero.eyebrow }}</p>
         <h1>{{ t.hero.title }}</h1>
         <p class="lead">{{ t.hero.lead }}</p>
-        <div class="doors">
-          <router-link :to="{ path: homePath(locale), hash: '#servicios' }" class="door service" @click="contactTopic = 'service'">
-            <strong>{{ t.hero.doors.service.title }}</strong>
-            <span>{{ t.hero.doors.service.text }}</span>
+        <div class="actions">
+          <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn service" @click="contactTopic = 'service'">
+            {{ t.hero.service }}
           </router-link>
-          <router-link :to="{ path: homePath(locale), hash: '#alianzas' }" class="door partner" @click="contactTopic = 'partner'">
-            <strong>{{ t.hero.doors.partner.title }}</strong>
-            <span>{{ t.hero.doors.partner.text }}</span>
+          <router-link :to="{ path: homePath(locale), hash: '#alianzas' }" class="btn partner" @click="contactTopic = 'partner'">
+            {{ t.hero.partner }}
           </router-link>
         </div>
       </div>
+      <div ref="stage" class="stage" aria-hidden="true"></div>
     </div>
-    <WorkbenchScene class="stage" />
   </section>
 </template>
 
@@ -35,123 +47,74 @@ const { locale, t } = useI18n()
   position: relative;
   overflow: hidden;
   display: flex;
-  min-height: clamp(35rem, calc(100svh - 4rem), 50rem);
-  background:
-    radial-gradient(40rem 28rem at 12% 8%, rgba(242, 201, 160, 0.45), transparent 70%),
-    radial-gradient(36rem 26rem at 92% 92%, rgba(138, 154, 123, 0.22), transparent 70%),
-    var(--bg);
+  min-height: clamp(40rem, calc(100svh - 4rem), 50rem);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.molecules {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .inner {
-  display: flex;
-  align-items: center;
-  padding-block: 2.5rem 4rem;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 2rem;
+  padding-block: clamp(3rem, 9vh, 6rem) 2.5rem;
 }
 
 .copy {
-  position: relative;
-  z-index: 1;
-  width: min(31rem, 44%);
+  text-align: center;
 }
 
 .eyebrow {
-  color: var(--accent);
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--mist);
 }
 
 h1 {
-  margin-top: 0.7rem;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(2.5rem, 5.4vw, 4.1rem);
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  margin-top: 0.9rem;
+  font-weight: 650;
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 .lead {
-  color: var(--muted);
+  max-width: 40rem;
+  color: #e6efff;
 }
 
-.doors {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.8rem;
-  margin-top: 1.8rem;
-}
-
-.door {
+.actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.1rem 1.2rem 1.2rem;
-  border-radius: 16px;
-  color: var(--surface);
-  transition: transform 0.2s ease;
-}
-
-.door:hover {
-  transform: translateY(-3px);
-}
-
-.door strong {
-  font-size: 1.1rem;
-  line-height: 1.25;
-}
-
-.door span {
-  font-size: 0.92rem;
-  line-height: 1.4;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
 }
 
 .service {
-  background: var(--accent);
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.service:hover {
+  background: var(--mist);
 }
 
 .partner {
-  background: var(--green);
+  box-shadow: inset 0 0 0 1.5px var(--surface);
+}
+
+.btn:focus-visible {
+  outline-color: var(--surface);
 }
 
 .stage {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(54vw, 860px);
-}
-
-@media (max-width: 1100px) {
-  .stage {
-    width: 52vw;
-  }
-
-  .doors {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 760px) {
-  .hero {
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .inner {
-    padding-block: 2.2rem 0;
-  }
-
-  .copy {
-    width: 100%;
-  }
-
-  .stage {
-    position: relative;
-    width: 100%;
-    margin-top: 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .door {
-    transition: none;
-  }
+  min-height: 13rem;
 }
 </style>

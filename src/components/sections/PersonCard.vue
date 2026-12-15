@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { orcidUrl, people, type PersonKey } from '../../content/lab'
 import { useI18n } from '../../i18n'
 
-const props = defineProps<{ person: PersonKey; wide?: boolean }>()
+const props = defineProps<{ person: PersonKey }>()
 
 const { t } = useI18n()
 const data = computed(() => people[props.person])
@@ -11,12 +11,12 @@ const copy = computed<{ role: string; bio?: string; tags?: string[] }>(() => t.v
 </script>
 
 <template>
-  <article :class="{ wide }">
+  <article>
     <img :src="data.photo" :alt="data.name" width="640" height="640" loading="lazy" />
     <div>
       <h3>{{ data.name }}</h3>
       <p class="role">{{ copy.role }}</p>
-      <p v-if="copy.bio" class="bio">{{ copy.bio }}</p>
+      <p class="bio">{{ copy.bio ?? t.team.pending }}</p>
       <ul v-if="copy.tags" class="tags">
         <li v-for="tag in copy.tags" :key="tag">{{ tag }}</li>
       </ul>
@@ -29,89 +29,64 @@ const copy = computed<{ role: string; bio?: string; tags?: string[] }>(() => t.v
 </template>
 
 <style scoped>
+article {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--ice);
+}
+
 img {
   width: 100%;
   height: auto;
-  border-radius: 18px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+article > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.4rem 1.5rem 1.6rem;
 }
 
 h3 {
-  margin-top: 1rem;
-  font-family: var(--serif);
-  font-size: 1.4rem;
-  line-height: 1.15;
+  font-size: 1.35rem;
 }
 
 .role {
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
   color: var(--accent);
   font-weight: 600;
 }
 
 .bio {
-  max-width: 44rem;
   margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: 1rem;
+  margin-top: 1.1rem;
 }
 
 .tags li {
-  padding: 0.2rem 0.75rem;
-  border-radius: 999px;
-  background: #f5e1c9;
+  padding: 0.2rem 0.7rem;
+  border-radius: 8px;
+  background: var(--mist);
   font-size: 0.92rem;
 }
 
 .links {
   display: flex;
   gap: 1.2rem;
-  margin-top: 0.8rem;
-}
-
-.wide {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 0 clamp(1.5rem, 4vw, 3.5rem);
-  align-items: center;
-}
-
-.wide h3 {
-  margin-top: 0;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-}
-
-@media (max-width: 640px) {
-  article:not(.wide) {
-    display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    gap: 1.1rem;
-    align-items: center;
-  }
-
-  article:not(.wide) h3 {
-    margin-top: 0;
-  }
-
-  article:not(.wide) .links {
-    margin-top: 0.4rem;
-  }
-
-  .wide {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wide img {
-    max-width: 16rem;
-  }
-
-  .wide h3 {
-    margin-top: 1rem;
-  }
+  margin-top: auto;
+  padding-top: 1.1rem;
 }
 </style>

@@ -31,34 +31,55 @@ export const developments = [
 
 export type DevelopmentKey = (typeof developments)[number]['key']
 
-export const publications = [
+interface Publication {
+  title: string
+  authors: string
+  venue: string
+  year: number
+  url: string
+  lang: 'en' | 'es'
+}
+
+export const publications: Publication[] = [
   {
     title: 'Towards Resilient and Decarbonized Energy Systems: A Multi-Agent Approach to Microgrid Coordination',
     authors: 'Marcel García, Jose Aguilar, Donghui Shi',
     venue: 'Renewable Energy Focus',
     year: 2026,
-    doi: '10.1016/j.ref.2026.100874',
+    url: doiUrl('10.1016/j.ref.2026.100874'),
+    lang: 'en',
   },
   {
     title: 'Slippage Down on Rolling Mobile Robots While Overcoming Inclined Obstacles',
     authors: 'Jesús M. García, Franklyn G. Duarte',
     venue: 'Acta Mechanica et Automatica',
     year: 2025,
-    doi: '10.2478/ama-2025-0065',
+    url: doiUrl('10.2478/ama-2025-0065'),
+    lang: 'en',
   },
   {
     title: 'Overcoming obstacles with variable geometry and inclination by rolling mobile robots using their arm',
     authors: 'Jesús Marcey García, Franklyn Duarte',
     venue: 'Robotica',
     year: 2025,
-    doi: '10.1017/s0263574725000542',
+    url: doiUrl('10.1017/s0263574725000542'),
+    lang: 'en',
+  },
+  {
+    title: 'Modelo para la Construcción de Políticas Públicas con el Uso de Tecnologías Emergentes bajo el Enfoque 4.5',
+    authors: 'Angel Gil, Marcelita Arroyo, Jesús M. García',
+    venue: 'CoNCISa 2024',
+    year: 2024,
+    url: 'https://concisa.net.ve/memorias/CoNCISa2024/CoNCISa2024-p002-005.pdf',
+    lang: 'es',
   },
   {
     title: 'Mobile rolling robots designed to overcome obstacles: A review',
     authors: 'Jesús M. García, Franklyn G. Duarte',
     venue: 'Forces in Mechanics',
     year: 2024,
-    doi: '10.1016/j.finmec.2024.100283',
+    url: doiUrl('10.1016/j.finmec.2024.100283'),
+    lang: 'en',
   },
   {
     title:
@@ -66,17 +87,25 @@ export const publications = [
     authors: 'Marcel García, Jose Aguilar, María D. R-Moreno',
     venue: 'Energies',
     year: 2024,
-    doi: '10.3390/en17030757',
+    url: doiUrl('10.3390/en17030757'),
+    lang: 'en',
   },
+]
+
+export const projectSpans = [
+  { from: 2016, to: 2026 },
+  { from: 2023, to: 2026 },
+  { from: 2025, to: 2026 },
+  { from: 2025, to: 2026 },
 ] as const
 
 export const people = {
-  jesus: { name: 'Jesús Marcey García Caicedo', photo: '/team/jesus-garcia.webp', orcid: '0000-0001-5466-9429', linkedin: '' },
-  franklyn: { name: 'Franklyn Gerardo Duarte', photo: '/team/franklyn-duarte.webp', orcid: '0009-0009-2143-1436', linkedin: '' },
-  marcel: { name: 'Marcel Simeón García Medina', photo: '/team/marcel-garcia.webp', orcid: '0000-0001-6912-5256', linkedin: '' },
-  grecia: { name: 'Grecia Alessandra Mendoza Sierra', photo: '/team/grecia-mendoza.webp', orcid: '', linkedin: '' },
+  jesus: { name: 'Dr. Jesús Marcey García Caicedo', photo: '/team/jesus-garcia.webp', orcid: '0000-0001-5466-9429', linkedin: '' },
+  franklyn: { name: 'Dr. Franklyn Gerardo Duarte', photo: '/team/franklyn-duarte.webp', orcid: '0009-0009-2143-1436', linkedin: '' },
+  marcel: { name: 'Dr. Marcel Simeón García Medina', photo: '/team/marcel-garcia.webp', orcid: '0000-0001-6912-5256', linkedin: '' },
+  grecia: { name: 'Ing. Grecia Alessandra Mendoza Sierra', photo: '/team/grecia-mendoza.webp', orcid: '', linkedin: '' },
   angel: {
-    name: 'Angel Eduardo Gil Pérez',
+    name: 'Dr. Angel Eduardo Gil Pérez',
     photo: '/team/angel-gil.webp',
     orcid: '0000-0002-4150-5246',
     linkedin: 'https://www.linkedin.com/in/angeleduardogil/',

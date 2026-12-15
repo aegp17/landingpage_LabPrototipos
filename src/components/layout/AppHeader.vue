@@ -39,6 +39,9 @@ watch(
         >
           {{ label }}
         </router-link>
+        <router-link :to="{ path: homePath(locale), hash: '#contacto' }" active-class="" exact-active-class="" class="btn" @click="open = false">
+          {{ t.header.cta }}
+        </router-link>
         <router-link :to="homePath(other)" :hreflang="other" :aria-label="t.header.switchLabel" class="lang">
           {{ t.header.switchTo }}
         </router-link>
@@ -52,7 +55,6 @@ watch(
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
 
@@ -86,17 +88,21 @@ watch(
   font-weight: 500;
 }
 
-.nav a {
+.nav a:not(.btn) {
   padding-block: 0.6rem;
 }
 
-.nav a:hover {
+.nav .btn {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  font-size: inherit;
+}
+
+.nav a:not(.btn):hover {
   color: var(--accent);
 }
 
 .lang {
-  padding-left: clamp(0.9rem, 1.8vw, 1.6rem);
-  border-left: 1px solid var(--line);
   color: var(--muted);
 }
 
@@ -105,7 +111,7 @@ watch(
   min-height: 2.75rem;
   padding: 0 1rem;
   border: 1px solid var(--field);
-  border-radius: 999px;
+  border-radius: 12px;
   background: none;
   color: inherit;
   font: inherit;
@@ -113,7 +119,7 @@ watch(
   cursor: pointer;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1080px) {
   .toggle {
     display: block;
   }
@@ -135,15 +141,17 @@ watch(
     display: flex;
   }
 
-  .nav a {
+  .nav a:not(.btn) {
     padding-block: 0.75rem;
     border-bottom: 1px solid var(--line);
   }
 
-  .lang {
-    padding-left: 0;
-    border-left: 0;
-    border-bottom: 0 !important;
+  .nav .btn {
+    margin-top: 1rem;
+  }
+
+  .nav .lang {
+    border-bottom: 0;
   }
 }
 </style>

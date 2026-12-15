@@ -1,7 +1,16 @@
 <script setup lang="ts">
+import { projectSpans } from '../../content/lab'
+import CtaBar from './CtaBar.vue'
 import { useI18n } from '../../i18n'
 
 const { t } = useI18n()
+const first = Math.min(...projectSpans.map((s) => s.from))
+const years = Math.max(...projectSpans.map((s) => s.to)) + 1 - first
+
+function bar(i: number) {
+  const { from, to } = projectSpans[i]
+  return { left: `${((from - first) / years) * 100}%`, width: `${((to + 1 - from) / years) * 100}%` }
+}
 </script>
 
 <template>
@@ -10,52 +19,73 @@ const { t } = useI18n()
       <h2>{{ t.projects.title }}</h2>
       <p class="lead">{{ t.projects.lead }}</p>
       <div class="list">
-        <article v-for="item in t.projects.items" :key="item.title">
-          <p class="period">{{ item.period }}</p>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.text }}</p>
+        <article v-for="(item, i) in t.projects.items" :key="item.title">
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </div>
+          <div class="span">
+            <p class="period">{{ item.period }}</p>
+            <div class="track" aria-hidden="true"><span :style="bar(i)"></span></div>
+          </div>
         </article>
       </div>
+      <CtaBar :text="t.projects.cta.text" :action="t.projects.cta.action" topic="partner" />
     </div>
   </section>
 </template>
 
 <style scoped>
 .projects {
-  background: var(--ink);
-  color: #e6dacb;
-}
-
-h2,
-h3 {
-  color: var(--surface);
+  background: var(--ice);
 }
 
 .list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.4rem clamp(2rem, 5vw, 4.5rem);
-  margin-top: 2.6rem;
+  max-width: 62rem;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
 }
 
 article {
-  padding-top: 1.2rem;
-  border-top: 1px solid #5d5147;
-}
-
-.period {
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--accent-soft);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1rem clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: 1.7rem;
+  border-top: 1px solid #b9cff2;
 }
 
 h3 {
-  margin: 0.4rem 0 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+article p:not(.period) {
+  color: var(--muted);
+}
+
+.period {
+  font-stretch: 112%;
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.track {
+  position: relative;
+  height: 8px;
+  margin-top: 0.5rem;
+  border-radius: 6px;
+  background: var(--mist);
+}
+
+.track span {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 6px;
+  background: var(--accent);
 }
 
 @media (max-width: 760px) {
-  .list {
+  article {
     grid-template-columns: minmax(0, 1fr);
   }
 }
