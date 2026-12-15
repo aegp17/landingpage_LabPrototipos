@@ -172,7 +172,7 @@ const en: Dictionary = {
   join: {
     title: 'Learn by building',
     apply: 'Apply',
-    applySubject: 'Application',
+    applyMessage: 'I want to apply for:',
     lead: 'For UNET students with a grade average above 6.0.',
     labels: { who: 'Who', when: 'Deadline', how: 'What to send' },
     openings: [
@@ -195,7 +195,7 @@ const en: Dictionary = {
         how: 'Cover letter and academic transcript',
       },
     ],
-    send: 'Send your documents to',
+    send: 'Apply with the form and send your documents to',
     other: 'None of these fit? Send a cover letter to the same address.',
   },
   contact: {

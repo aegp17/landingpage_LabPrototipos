@@ -170,7 +170,7 @@ const es = {
   join: {
     title: 'Fórmate construyendo',
     apply: 'Postularme',
-    applySubject: 'Postulación',
+    applyMessage: 'Quiero postularme a:',
     lead: 'Para estudiantes de la UNET con índice académico mayor que 6,0.',
     labels: { who: 'Quiénes', when: 'Plazo', how: 'Qué enviar' },
     openings: [
@@ -193,7 +193,7 @@ const es = {
         how: 'Carta de motivación y reporte historial académico',
       },
     ],
-    send: 'Los documentos se envían a',
+    send: 'Postúlate con el formulario y envía los documentos a',
     other: '¿No encajas en ninguna? Envía una carta de motivación al mismo correo.',
   },
   contact: {

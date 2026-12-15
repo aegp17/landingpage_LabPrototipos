@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { contactTopic, type ContactTopic } from '../../composables'
+import { prepareContact, type ContactTopic } from '../../composables'
 import { useI18n } from '../../i18n'
 import { homePath } from '../../seo/site'
 
@@ -11,7 +11,7 @@ const { locale } = useI18n()
 <template>
   <div class="cta">
     <p>{{ text }}</p>
-    <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn" @click="contactTopic = topic">{{ action }}</router-link>
+    <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn" @click="prepareContact(topic)">{{ action }}</router-link>
   </div>
 </template>
 

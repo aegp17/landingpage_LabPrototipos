@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { contactTopic, type ContactTopic } from '../../composables'
+import { contactMessage, contactTopic, type ContactTopic } from '../../composables'
 import { CONTACT_EMAIL, CONTACT_FORM_ENDPOINT, CONTACT_FORM_KEY, IS_DRAFT } from '../../content/lab'
 import { useI18n } from '../../i18n'
 import { absoluteUrl, homePath } from '../../seo/site'
@@ -35,6 +35,7 @@ async function submit(event: Event) {
   if (response.ok) {
     status.value = 'sent'
     form.reset()
+    contactMessage.value = ''
   } else {
     status.value = 'failed'
   }
@@ -67,7 +68,7 @@ async function submit(event: Event) {
     </div>
     <div class="field full">
       <label for="contact-message">{{ t.contact.form.message }}</label>
-      <textarea id="contact-message" name="message" rows="5" required maxlength="4000"></textarea>
+      <textarea id="contact-message" v-model="contactMessage" name="message" rows="5" required maxlength="4000"></textarea>
     </div>
     <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="full actions">
