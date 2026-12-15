@@ -16,11 +16,11 @@ const updated = computed(() =>
       <LabLogo class="logo" />
       <div>
         <p class="name">{{ t.header.brand }}</p>
-        <p><a :href="UNIVERSITY_URL">{{ t.footer.university }}</a> · {{ t.footer.place }}</p>
+        <p><a :href="UNIVERSITY_URL" target="_blank" rel="noopener">{{ t.footer.university }}</a> · {{ t.footer.place }}</p>
         <p>{{ t.footer.funding }}</p>
       </div>
       <div class="meta">
-        <p>{{ t.footer.license }} <a :href="LICENSE_URL" rel="license">CC BY 4.0</a></p>
+        <p>{{ t.footer.license }} <a :href="LICENSE_URL" target="_blank" rel="license noopener">CC BY 4.0</a></p>
         <p>{{ t.footer.updated }} {{ updated }}</p>
       </div>
     </div>

@@ -161,7 +161,7 @@ const en: Dictionary = {
       },
       franklyn: {
         role: 'Researcher',
-        bio: 'Mechanical engineer from UNET (2000), with a master’s degree in Mechanical Engineering (2006) and a Dr.-Ing., equivalent to a PhD, from Technische Universität Clausthal, Germany (2016). Professor at UNET, with experience leading its mechanical design group. Has published articles in scientific journals and contributions to the proceedings of international conferences. Research focuses on mechanical design, flexible structures and robotics.',
+        bio: 'Mechanical engineer from UNET (2000), with a master’s degree in Mechanical Engineering (2006) and a Dr.-\u2060Ing., equivalent to a PhD, from Technische Universität Clausthal, Germany (2016). Professor at UNET, with experience leading its mechanical design group. Has published articles in scientific journals and contributions to the proceedings of international conferences. Research focuses on mechanical design, flexible structures and robotics.',
         tags: ['Mechanical design', 'Flexible structures', 'Robotics', 'Teaching'],
       },
       marcel: {
@@ -210,10 +210,9 @@ const en: Dictionary = {
     title: 'Tell us your idea',
     lead: 'Tell us what you want to design, automate, manufacture or research, and we start talking.',
     person: 'Head of the lab',
-    email: 'Email',
     address: 'Address',
     addressLines: ['UNET campus, building C (basement)', 'Av. Universidad, Paramillo', 'San Cristóbal, Táchira, Venezuela'],
-    map: 'See UNET on the map',
+    map: 'Map of Universidad Nacional Experimental del Táchira',
     social: 'Social media',
     form: {
       topic: 'Subject',

@@ -16,7 +16,7 @@ const { t } = useI18n()
           <DevelopmentArt :name="d.key" class="art" />
           <h3>{{ t.results.developments[d.key].title }}</h3>
           <p>{{ t.results.developments[d.key].text }}</p>
-          <a class="link" :href="doiUrl(d.doi)" :aria-label="`${t.results.paper}: ${t.results.developments[d.key].title}`">
+          <a class="link" :href="doiUrl(d.doi)" :aria-label="`${t.results.paper}: ${t.results.developments[d.key].title}`" target="_blank" rel="noopener">
             {{ t.results.paper }} ({{ d.year }})
           </a>
         </article>
@@ -28,7 +28,7 @@ const { t } = useI18n()
         <li v-for="p in publications" :key="p.url">
           <span class="year">{{ p.year }}</span>
           <div>
-            <a :href="p.url" :lang="p.lang">{{ p.title }}</a>
+            <a :href="p.url" :lang="p.lang" target="_blank" rel="noopener">{{ p.title }}</a>
             <p>{{ p.authors }}. <cite>{{ p.venue }}</cite></p>
           </div>
         </li>

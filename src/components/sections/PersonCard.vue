@@ -7,6 +7,7 @@ const props = defineProps<{ person: PersonKey }>()
 
 const { t } = useI18n()
 const data = computed(() => people[props.person])
+const given = computed(() => data.value.name.slice(0, -data.value.surname.length))
 const bio = computed(() => {
   const text = copy.value.bio
   if (!text) return { first: t.value.team.pending, rest: '' }
@@ -20,28 +21,31 @@ const copy = computed<{ role: string; bio?: string; tags?: string[] }>(() => t.v
   <article>
     <img :src="data.photo" :alt="data.name" width="640" height="640" loading="lazy" />
     <div>
-      <h3>{{ data.name }}</h3>
+      <h3>{{ given }}<span>{{ data.surname }}</span></h3>
       <p class="role">{{ copy.role }}</p>
       <p class="bio">{{ bio.first }}</p>
-      <details v-if="bio.rest">
-        <summary class="link"><span class="more">{{ t.team.more }}</span><span class="less">{{ t.team.less }}</span></summary>
-        <p class="bio">{{ bio.rest }}</p>
-      </details>
-      <ul v-if="copy.tags" class="tags">
-        <li v-for="tag in copy.tags" :key="tag">{{ tag }}</li>
-      </ul>
-      <p v-if="data.orcid || data.linkedin" class="links">
-        <a v-if="data.orcid" class="link" :href="orcidUrl(data.orcid)" :aria-label="`ORCID, ${data.name}`">ORCID</a>
-        <a v-if="data.linkedin" class="link" :href="data.linkedin" :aria-label="`LinkedIn, ${data.name}`">LinkedIn</a>
-      </p>
+      <div class="extra">
+        <details v-if="bio.rest">
+          <summary class="link"><span class="more">{{ t.team.more }}</span><span class="less">{{ t.team.less }}</span></summary>
+          <p class="bio">{{ bio.rest }}</p>
+        </details>
+        <ul v-if="copy.tags" class="tags">
+          <li v-for="tag in copy.tags" :key="tag">{{ tag }}</li>
+        </ul>
+        <p v-if="data.orcid || data.linkedin" class="links">
+          <a v-if="data.orcid" class="link" :href="orcidUrl(data.orcid)" :aria-label="`ORCID, ${data.name}`" target="_blank" rel="noopener">ORCID</a>
+          <a v-if="data.linkedin" class="link" :href="data.linkedin" :aria-label="`LinkedIn, ${data.name}`" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
     </div>
   </article>
 </template>
 
 <style scoped>
 article {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--ice);
@@ -56,14 +60,23 @@ img {
 }
 
 article > div {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  display: grid;
+  grid-row: 2 / -1;
+  grid-template-rows: subgrid;
   padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.extra {
+  display: flex;
+  flex-direction: column;
 }
 
 h3 {
   font-size: 1.35rem;
+}
+
+h3 span {
+  display: block;
 }
 
 .role {

@@ -4,8 +4,8 @@ export const CONTACT_FORM_ENDPOINT = 'https://api.web3forms.com/submit'
 export const IS_DRAFT = import.meta.env.VITE_DRAFT === '1'
 
 export const UNIVERSITY_URL = 'https://www.unet.edu.ve'
-export const MAP_URL =
-  'https://www.google.com/maps/search/?api=1&query=Universidad+Nacional+Experimental+del+T%C3%A1chira%2C+San+Crist%C3%B3bal'
+export const mapUrl = (locale: string) =>
+  `https://www.google.com/maps?q=Universidad%20Nacional%20Experimental%20del%20T%C3%A1chira&z=15&hl=${locale}&output=embed`
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/'
 export const X_URL = 'https://x.com/LabProtoUNET'
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=100066564283621'
@@ -102,20 +102,35 @@ export const projectSpans = [
 export const people = {
   jesus: {
     name: 'Dr. Jesús Marcey García Caicedo',
+    surname: 'García Caicedo',
     photo: '/team/jesus-garcia.webp',
     orcid: '0000-0001-5466-9429',
     linkedin: 'https://www.linkedin.com/in/jmarceyg/',
   },
-  franklyn: { name: 'Dr. Franklyn Gerardo Duarte', photo: '/team/franklyn-duarte.webp', orcid: '0009-0009-2143-1436', linkedin: '' },
+  franklyn: {
+    name: 'Dr. Franklyn Gerardo Duarte',
+    surname: 'Duarte',
+    photo: '/team/franklyn-duarte.webp',
+    orcid: '0009-0009-2143-1436',
+    linkedin: '',
+  },
   marcel: {
     name: 'Dr. Marcel Simeón García Medina',
+    surname: 'García Medina',
     photo: '/team/marcel-garcia.webp',
     orcid: '0000-0001-6912-5256',
     linkedin: 'https://www.linkedin.com/in/garciamsu/',
   },
-  grecia: { name: 'Ing. Grecia Alessandra Mendoza Sierra', photo: '/team/grecia-mendoza.webp', orcid: '', linkedin: '' },
+  grecia: {
+    name: 'Ing. Grecia Alessandra Mendoza Sierra',
+    surname: 'Mendoza Sierra',
+    photo: '/team/grecia-mendoza.webp',
+    orcid: '',
+    linkedin: '',
+  },
   angel: {
     name: 'Dr. Angel Eduardo Gil Pérez',
+    surname: 'Gil Pérez',
     photo: '/team/angel-gil.webp',
     orcid: '0000-0002-4150-5246',
     linkedin: 'https://www.linkedin.com/in/angeleduardogil/',

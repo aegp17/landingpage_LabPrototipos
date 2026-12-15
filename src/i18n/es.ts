@@ -159,7 +159,7 @@ const es = {
       },
       franklyn: {
         role: 'Investigador',
-        bio: 'Ingeniero mecánico por la UNET (2000), magíster en Ingeniería Mecánica (2006) y Dr.-Ing., equivalente a un doctorado, por la Technische Universität Clausthal, Alemania (2016). Es profesor de la UNET, donde ha dirigido el grupo de diseño mecánico. Ha publicado artículos en revistas científicas y contribuciones en memorias de congresos internacionales. Investiga en diseño mecánico, estructuras flexibles y robótica.',
+        bio: 'Ingeniero mecánico por la UNET (2000), magíster en Ingeniería Mecánica (2006) y Dr.-\u2060Ing., equivalente a un doctorado, por la Technische Universität Clausthal, Alemania (2016). Es profesor de la UNET, donde ha dirigido el grupo de diseño mecánico. Ha publicado artículos en revistas científicas y contribuciones en memorias de congresos internacionales. Investiga en diseño mecánico, estructuras flexibles y robótica.',
         tags: ['Diseño mecánico', 'Estructuras flexibles', 'Robótica', 'Docencia'],
       },
       marcel: {
@@ -208,10 +208,9 @@ const es = {
     title: 'Cuéntanos tu idea',
     lead: 'Dinos qué quieres diseñar, automatizar, fabricar o investigar, y empezamos a conversar.',
     person: 'Responsable',
-    email: 'Correo',
     address: 'Dirección',
     addressLines: ['Campus UNET, edificio C (sótano)', 'Av. Universidad, Paramillo', 'San Cristóbal, Táchira, Venezuela'],
-    map: 'Ver la UNET en el mapa',
+    map: 'Mapa de la Universidad Nacional Experimental del Táchira',
     social: 'Redes',
     form: {
       topic: 'Motivo',
