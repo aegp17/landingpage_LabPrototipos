@@ -23,7 +23,7 @@ const es = {
   },
   hero: {
     title: 'Convertimos ideas en prototipos que funcionan',
-    lead: 'Diseño mecánico, electrónica, robótica y fabricación para la academia, la industria y la comunidad.',
+    lead: 'Unimos tecnologías emergentes, como la inteligencia artificial, con diseño mecánico, electrónica y robótica para resolver retos reales de la industria y la academia.',
     service: 'Solicitar un servicio',
     partner: 'Apoyar un proyecto',
   },
@@ -124,7 +124,7 @@ const es = {
       { title: 'Soluciones basadas en IA', kind: 'Desarrollo', items: ['Agentes de IA', 'Analítica de datos'] },
       { title: 'Mecanizado', kind: 'Taller', items: ['Torno', 'Fresadora', 'Cepilladora'] },
     ],
-    cta: 'Solicitar un servicio',
+    cta: { title: '¿Tu reto no está en la lista?', text: 'Cuéntanos qué necesitas resolver y buscamos juntos la solución.', action: 'Solicitar un servicio' },
   },
   partners: {
     title: 'Impulsa la tecnología que se hace en el Táchira',

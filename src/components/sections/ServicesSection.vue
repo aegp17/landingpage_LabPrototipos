@@ -19,10 +19,14 @@ const { locale, t } = useI18n()
             <li v-for="item in g.items" :key="item">{{ item }}</li>
           </ul>
         </article>
+        <div class="ask">
+          <h3>{{ t.services.cta.title }}</h3>
+          <p>{{ t.services.cta.text }}</p>
+          <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn" @click="contactTopic = 'service'">
+            {{ t.services.cta.action }}
+          </router-link>
+        </div>
       </div>
-      <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn" @click="contactTopic = 'service'">
-        {{ t.services.cta }}
-      </router-link>
     </div>
   </section>
 </template>
@@ -37,10 +41,52 @@ const { locale, t } = useI18n()
   color: var(--mist);
 }
 
-.btn {
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+  margin-top: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+article,
+.ask {
   display: flex;
-  width: fit-content;
-  margin: clamp(2.4rem, 5vw, 3.6rem) auto 0;
+  flex-direction: column;
+  padding: 1.7rem 1.8rem 1.9rem;
+  border-radius: var(--radius);
+  background: #12296a;
+}
+
+h3 {
+  font-size: 1.45rem;
+}
+
+article > p {
+  margin-top: 0.2rem;
+  color: var(--sky);
+}
+
+ul {
+  margin-top: 1rem;
+}
+
+li {
+  padding-block: 0.28rem;
+  line-height: 1.4;
+}
+
+.ask {
+  background: var(--accent);
+}
+
+.ask p {
+  margin: 0.7rem 0 1.4rem;
+}
+
+.btn {
+  align-self: flex-start;
+  margin-top: auto;
   background: var(--surface);
   color: var(--navy);
 }
@@ -53,53 +99,16 @@ const { locale, t } = useI18n()
   outline-color: var(--surface);
 }
 
-.groups {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0 clamp(1.2rem, 2.4vw, 2rem);
-  margin-top: clamp(2.4rem, 5vw, 3.6rem);
-}
-
-article {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-  margin-bottom: 1rem;
-}
-
-h3 {
-  align-self: end;
-  font-size: 1.3rem;
-}
-
-article > p {
-  margin-top: 0.2rem;
-  color: var(--sky);
-}
-
-ul {
-  margin-top: 1.2rem;
-}
-
-li {
-  padding-block: 0.7rem;
-  border-top: 1px solid #33497f;
-  line-height: 1.4;
-}
-
 @media (max-width: 1000px) {
   .groups {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  article {
-    margin-bottom: 2.4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 620px) {
   .groups {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
   }
 }
 </style>

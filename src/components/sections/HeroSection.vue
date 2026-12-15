@@ -58,6 +58,7 @@ onBeforeUnmount(() => stop())
   inset: 0;
   width: 100%;
   height: 100%;
+  mask-image: radial-gradient(ellipse 34rem 14rem at center, rgba(0, 0, 0, 0.38) 62%, #000 100%);
 }
 
 .stage {
@@ -82,7 +83,7 @@ h1 {
 }
 
 .lead {
-  max-width: 36rem;
+  max-width: 41rem;
   margin-top: 1.2rem;
   color: #e6efff;
 }
