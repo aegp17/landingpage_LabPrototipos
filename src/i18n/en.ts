@@ -32,7 +32,7 @@ const en: Dictionary = {
   about: {
     title: 'From academia to industry',
     paragraphs: [
-      'We develop solutions to specific problems in industry and society: from process automation and building AI agents to implementing machines and electronic devices.',
+      'We develop solutions to specific problems in industry and society: from consulting and process automation to building AI agents, machines and electronic devices.',
       'We start from the problem, design the solution and turn it into a prototype that is built, tested and validated before it is put into practice.',
     ],
     facts: [
