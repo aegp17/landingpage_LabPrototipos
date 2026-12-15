@@ -159,8 +159,16 @@ const en: Dictionary = {
         bio: 'Mechanical engineer with a master’s degree in electronic engineering, both from UNET, and a PhD in mechatronic engineering from the University of Málaga (Spain). Teaches Mechanical Design II and Introduction to Robotics in the mechanical design unit. Author of 50 articles in journals and conference proceedings. Research focuses on mobile robotics, mechanical design and, more recently, artificial intelligence.',
         tags: ['Mobile robotics', 'Mechanical design', 'Mechatronics', 'Electronics', 'Artificial intelligence', 'Teaching'],
       },
-      franklyn: { role: 'Researcher' },
-      marcel: { role: 'Researcher' },
+      franklyn: {
+        role: 'Researcher',
+        bio: 'Mechanical engineer from UNET (2000), with a master’s degree in Mechanical Engineering (2006) and a Dr.-Ing., equivalent to a PhD, from Technische Universität Clausthal, Germany (2016). Professor at UNET, with experience leading its mechanical design group. Has published articles in scientific journals and contributions to the proceedings of international conferences. Research focuses on mechanical design, flexible structures and robotics.',
+        tags: ['Mechanical design', 'Flexible structures', 'Robotics', 'Teaching'],
+      },
+      marcel: {
+        role: 'Researcher',
+        bio: 'Electronic engineer from UNET with a master’s degree in research and development project management from Rafael Belloso Chacín University and a PhD in Applied Sciences from Universidad de Los Andes. Worked for 13 years in the oil industry as an integrator of industrial automation systems and maintenance supervisor of the SCADA platform. Research covers robotics, industrial automation and artificial intelligence, with publications on bio-inspired control of microgrids.',
+        tags: ['Robotics', 'Industrial automation', 'SCADA', 'Artificial intelligence', 'Microgrids'],
+      },
       grecia: { role: 'Technical engineer' },
       angel: {
         role: 'Guest researcher',

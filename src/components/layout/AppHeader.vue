@@ -63,7 +63,7 @@ watch(
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4rem;
+  min-height: 4.25rem;
 }
 
 .brand {
@@ -82,8 +82,8 @@ watch(
 }
 
 .logo {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: auto;
+  height: 3.25rem;
   flex: none;
 }
 

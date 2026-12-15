@@ -107,7 +107,12 @@ export const people = {
     linkedin: 'https://www.linkedin.com/in/jmarceyg/',
   },
   franklyn: { name: 'Dr. Franklyn Gerardo Duarte', photo: '/team/franklyn-duarte.webp', orcid: '0009-0009-2143-1436', linkedin: '' },
-  marcel: { name: 'Dr. Marcel Simeón García Medina', photo: '/team/marcel-garcia.webp', orcid: '0000-0001-6912-5256', linkedin: '' },
+  marcel: {
+    name: 'Dr. Marcel Simeón García Medina',
+    photo: '/team/marcel-garcia.webp',
+    orcid: '0000-0001-6912-5256',
+    linkedin: 'https://www.linkedin.com/in/garciamsu/',
+  },
   grecia: { name: 'Ing. Grecia Alessandra Mendoza Sierra', photo: '/team/grecia-mendoza.webp', orcid: '', linkedin: '' },
   angel: {
     name: 'Dr. Angel Eduardo Gil Pérez',
