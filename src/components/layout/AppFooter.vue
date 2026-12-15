@@ -1,23 +1,78 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import LabLogo from '../brand/LabLogo.vue'
+import { LICENSE_URL, UNIVERSITY_URL, UPDATED } from '../../content/lab'
 import { useI18n } from '../../i18n'
 
-const { t } = useI18n()
-const year = new Date().getFullYear()
+const { locale, t } = useI18n()
+const updated = computed(() =>
+  new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(UPDATED)),
+)
 </script>
 
 <template>
   <footer class="footer">
-    <p>© {{ year }} {{ t.header.brand }} · {{ t.footer.university }} · {{ t.footer.place }}</p>
+    <div class="wrap inner">
+      <LabLogo class="logo" />
+      <div>
+        <p class="name">{{ t.header.brand }}</p>
+        <p><a :href="UNIVERSITY_URL">{{ t.footer.university }}</a> · {{ t.footer.place }}</p>
+        <p>{{ t.footer.funding }}</p>
+      </div>
+      <div class="meta">
+        <p>{{ t.footer.license }} <a :href="LICENSE_URL" rel="license">CC BY 4.0</a></p>
+        <p>{{ t.footer.updated }} {{ updated }}</p>
+      </div>
+    </div>
   </footer>
 </template>
 
 <style scoped>
 .footer {
-  padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-  font-size: 0.85rem;
-  color: var(--muted);
-  text-align: center;
+  padding-block: 2.5rem;
+  background: var(--navy);
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+.logo {
+  width: 3rem;
+  height: 3rem;
+}
+
+.name {
+  color: var(--surface);
+  font-weight: 600;
+}
+
+.meta {
+  text-align: right;
+}
+
+a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--surface);
+}
+
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .meta {
+    grid-column: 2;
+    text-align: left;
+  }
 }
 </style>

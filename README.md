@@ -2,7 +2,7 @@
 
 Landing page del Laboratorio de Prototipos de la Universidad Nacional Experimental del Táchira (UNET), Táchira, Venezuela. Construida con Vue 3, TypeScript y Vite, prerenderizada con vite-ssg. Bilingüe (ES/EN), con el español como idioma por defecto.
 
-**Estado:** en construcción. La página publicada es provisional y lleva `noindex` hasta que el contenido esté aprobado (ver «Publicar el sitio definitivo»).
+**Estado:** página completa con el contenido del cuestionario del laboratorio, a la espera de su aprobación. Lleva `noindex` hasta entonces (ver «Publicar el sitio definitivo»). El logotipo es temporal.
 
 ## Requisitos
 
@@ -59,6 +59,10 @@ Si el dominio cambia, hay que actualizarlo en:
 | `public/CNAME` | el dominio |
 
 y en *Settings → Pages*.
+
+## Formulario de contacto
+
+Usa [Web3Forms](https://web3forms.com) (plan gratuito). La clave está en `CONTACT_FORM_KEY`, en `src/content/lab.ts`; es pública por diseño y los mensajes llegan al correo de la cuenta de Web3Forms del laboratorio. Para cambiar de destinatario se crea otra clave y se sustituye.
 
 ## Publicar el sitio definitivo
 
