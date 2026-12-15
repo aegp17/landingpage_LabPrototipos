@@ -30,7 +30,7 @@ const es = {
   about: {
     title: 'De la academia a la industria',
     paragraphs: [
-      'Desarrollamos soluciones para problemas concretos de la industria y la sociedad, desde la monitorización de puentes grúa hasta ayudas técnicas para personas con movilidad reducida.',
+      'Desarrollamos soluciones para problemas concretos de la industria y la sociedad: desde la automatización de procesos y la construcción de agentes de IA hasta la implementación de máquinas y dispositivos electrónicos.',
       'Partimos del problema, diseñamos la solución y la convertimos en un prototipo que se construye, se prueba y se valida antes de llevarlo a la práctica.',
     ],
     facts: [
