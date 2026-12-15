@@ -160,7 +160,11 @@ const en: Dictionary = {
         tags: ['Mobile robotics', 'Mechanical design', 'Mechatronics', 'Electronics', 'Artificial intelligence', 'Teaching'],
       },
       franklyn: { role: 'Researcher' },
-      marcel: { role: 'Researcher' },
+      marcel: {
+        role: 'Researcher',
+        bio: 'Electronic engineer from UNET with a master’s degree in research and development project management from Rafael Belloso Chacín University and a PhD in Applied Sciences from Universidad de Los Andes. Worked for 13 years in the oil industry as an integrator of industrial automation systems and maintenance supervisor of the SCADA platform. Research covers robotics, industrial automation and artificial intelligence, with publications on bio-inspired control of microgrids.',
+        tags: ['Robotics', 'Industrial automation', 'SCADA', 'Artificial intelligence', 'Microgrids'],
+      },
       grecia: { role: 'Technical engineer' },
       angel: {
         role: 'Guest researcher',

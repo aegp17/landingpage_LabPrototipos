@@ -158,7 +158,11 @@ const es = {
         tags: ['Robótica móvil', 'Diseño mecánico', 'Mecatrónica', 'Electrónica', 'Inteligencia artificial', 'Docencia'],
       },
       franklyn: { role: 'Investigador' },
-      marcel: { role: 'Investigador' },
+      marcel: {
+        role: 'Investigador',
+        bio: 'Ingeniero electrónico por la UNET, magíster en gerencia de proyectos de investigación y desarrollo por la Universidad Rafael Belloso Chacín y doctor en Ciencias Aplicadas por la Universidad de Los Andes. Durante 13 años trabajó en la industria petrolera como integrador de sistemas de automatización industrial y supervisor de mantenimiento de la plataforma SCADA. Investiga en robótica, automatización industrial e inteligencia artificial, con publicaciones sobre control bioinspirado de microrredes eléctricas.',
+        tags: ['Robótica', 'Automatización industrial', 'SCADA', 'Inteligencia artificial', 'Microrredes'],
+      },
       grecia: { role: 'Ingeniero técnico' },
       angel: {
         role: 'Investigador invitado',
