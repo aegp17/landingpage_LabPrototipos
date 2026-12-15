@@ -182,7 +182,6 @@ const en: Dictionary = {
     apply: 'Apply',
     applyMessage: 'I want to apply for:',
     motivation: 'My motivation: ',
-    lead: 'For UNET students with a grade average above 6.0.',
     labels: { who: 'Who', when: 'Deadline', how: 'What to send' },
     openings: [
       {

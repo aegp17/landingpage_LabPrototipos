@@ -180,7 +180,6 @@ const es = {
     apply: 'Postularme',
     applyMessage: 'Quiero postularme a:',
     motivation: 'Mi motivación: ',
-    lead: 'Para estudiantes de la UNET con índice académico mayor que 6,0.',
     labels: { who: 'Quiénes', when: 'Plazo', how: 'Qué enviar' },
     openings: [
       {
