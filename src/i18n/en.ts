@@ -26,7 +26,7 @@ const en: Dictionary = {
   hero: {
     title: 'We turn ideas into prototypes that work',
     lead: 'We combine emerging technologies, such as artificial intelligence, with mechanical design, electronics and robotics to solve real challenges in industry and academia.',
-    service: 'Request a service',
+    service: 'Tell us what you need',
     partner: 'Support a project',
   },
   about: {
@@ -126,7 +126,7 @@ const en: Dictionary = {
       { title: 'AI-based solutions', kind: 'Consulting and development', items: ['AI agents', 'Data analytics'] },
       { title: 'Machining', kind: 'Workshop', items: ['Lathe', 'Milling machine', 'Shaper'] },
     ],
-    cta: { title: 'Is your challenge not on the list?', text: 'Tell us what you need to solve and we will look for the solution together.', action: 'Request a service' },
+    cta: { title: 'Is your challenge not on the list?', text: 'Tell us what you need to solve and we will look for the solution together.', action: 'Tell us what you need' },
   },
   partners: {
     title: 'Drive the technology made in Táchira',
