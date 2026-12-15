@@ -100,7 +100,12 @@ export const projectSpans = [
 ] as const
 
 export const people = {
-  jesus: { name: 'Dr. Jesús Marcey García Caicedo', photo: '/team/jesus-garcia.webp', orcid: '0000-0001-5466-9429', linkedin: '' },
+  jesus: {
+    name: 'Dr. Jesús Marcey García Caicedo',
+    photo: '/team/jesus-garcia.webp',
+    orcid: '0000-0001-5466-9429',
+    linkedin: 'https://www.linkedin.com/in/jmarceyg/',
+  },
   franklyn: { name: 'Dr. Franklyn Gerardo Duarte', photo: '/team/franklyn-duarte.webp', orcid: '0009-0009-2143-1436', linkedin: '' },
   marcel: { name: 'Dr. Marcel Simeón García Medina', photo: '/team/marcel-garcia.webp', orcid: '0000-0001-6912-5256', linkedin: '' },
   grecia: { name: 'Ing. Grecia Alessandra Mendoza Sierra', photo: '/team/grecia-mendoza.webp', orcid: '', linkedin: '' },
