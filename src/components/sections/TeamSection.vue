@@ -46,8 +46,11 @@ onBeforeUnmount(() => stop())
 <style scoped>
 .track {
   --shown: 3;
-  display: flex;
-  gap: 1rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--shown) - 1) * 1rem) / var(--shown));
+  grid-template-rows: repeat(4, auto) 1fr;
+  column-gap: 1rem;
   margin-top: clamp(2rem, 4vw, 3rem);
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -62,7 +65,6 @@ onBeforeUnmount(() => stop())
 }
 
 .card {
-  flex: 0 0 calc((100% - (var(--shown) - 1) * 1rem) / var(--shown));
   scroll-snap-align: start;
 }
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import ContactForm from './ContactForm.vue'
-import { CONTACT_EMAIL, CONTACT_FORM_KEY, FACEBOOK_URL, IS_DRAFT, MAP_URL, X_URL, people } from '../../content/lab'
+import { CONTACT_FORM_KEY, FACEBOOK_URL, IS_DRAFT, X_URL, mapUrl, people } from '../../content/lab'
 import { useI18n } from '../../i18n'
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
 const showForm = Boolean(CONTACT_FORM_KEY) || IS_DRAFT
 </script>
 
@@ -14,19 +14,21 @@ const showForm = Boolean(CONTACT_FORM_KEY) || IS_DRAFT
       <p class="lead">{{ t.contact.lead }}</p>
       <div class="grid">
         <dl>
-          <dt>{{ t.contact.email }}</dt>
-          <dd><a class="link mail" :href="`mailto:${CONTACT_EMAIL}`">{{ CONTACT_EMAIL }}</a></dd>
           <dt>{{ t.contact.person }}</dt>
           <dd>{{ people.jesus.name }}</dd>
           <dt>{{ t.contact.address }}</dt>
           <dd>
             <span v-for="line in t.contact.addressLines" :key="line" class="line">{{ line }}</span>
-            <a class="link" :href="MAP_URL">{{ t.contact.map }}</a>
+            <iframe :src="mapUrl(locale)" :title="t.contact.map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </dd>
           <dt>{{ t.contact.social }}</dt>
           <dd class="social">
-            <a class="link" :href="X_URL">X</a>
-            <a class="link" :href="FACEBOOK_URL">Facebook</a>
+            <a :href="X_URL" aria-label="X" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg>
+            </a>
+            <a :href="FACEBOOK_URL" aria-label="Facebook" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
+            </a>
           </dd>
         </dl>
         <ContactForm v-if="showForm" />
@@ -60,17 +62,14 @@ dt {
   color: var(--mist);
 }
 
-dl .link {
-  color: var(--surface);
-}
-
-dl .link:focus-visible {
-  outline-color: var(--surface);
-}
-
-.mail {
-  font-size: 1.25rem;
-  overflow-wrap: anywhere;
+iframe {
+  display: block;
+  width: 100%;
+  height: 17rem;
+  margin-top: 0.9rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--mist);
 }
 
 .line {
@@ -79,7 +78,29 @@ dl .link:focus-visible {
 
 .social {
   display: flex;
-  gap: 1.2rem;
+  gap: 0.4rem;
+  margin-left: -0.6rem;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+}
+
+.social a:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.social a:focus-visible {
+  outline-color: var(--surface);
+}
+
+.social svg {
+  width: 1.55rem;
+  fill: currentColor;
 }
 
 @media (max-width: 860px) {
