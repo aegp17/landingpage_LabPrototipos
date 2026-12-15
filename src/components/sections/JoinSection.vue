@@ -10,7 +10,6 @@ const { locale, t } = useI18n()
   <section id="unete" class="section">
     <div class="wrap">
       <h2>{{ t.join.title }}</h2>
-      <p class="lead">{{ t.join.lead }}</p>
       <div class="openings">
         <article v-for="o in t.join.openings" :key="o.title">
           <h3>{{ o.title }}</h3>
