@@ -176,19 +176,19 @@ const es = {
     openings: [
       {
         title: 'Proyecto especial de grado',
-        who: 'Ingeniería mecánica, electrónica o informática, con el 8.º semestre aprobado',
+        who: 'Ingeniería mecánica, electrónica o informática, con el 8vo semestre aprobado',
         when: 'Convocatoria continua',
         how: 'Carta de motivación, historial académico y resumen curricular',
       },
       {
         title: 'Semillero de robótica',
-        who: 'Ingeniería mecánica, electrónica o informática, con el 3.er semestre aprobado',
+        who: 'Ingeniería mecánica, electrónica o informática, con el 3er semestre aprobado',
         when: 'Hasta la primera semana de cada semestre',
         how: 'Carta de motivación e historial académico',
       },
       {
         title: 'Semillero de mecanizado',
-        who: 'Ingeniería mecánica, con el 3.er semestre aprobado',
+        who: 'Ingeniería mecánica, con el 3er semestre aprobado',
         when: 'Hasta la primera semana de cada semestre',
         how: 'Carta de motivación e historial académico',
       },
