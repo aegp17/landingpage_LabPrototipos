@@ -43,8 +43,11 @@ const updated = computed(() =>
 }
 
 .logo {
-  width: 3rem;
-  height: 3rem;
+  width: 7rem;
+  height: auto;
+  padding: 0.6rem;
+  border-radius: 12px;
+  background: var(--surface);
 }
 
 .name {
@@ -68,6 +71,11 @@ a:hover {
 @media (max-width: 760px) {
   .inner {
     grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .logo {
+    width: 5.25rem;
+    padding: 0.45rem;
   }
 
   .meta {

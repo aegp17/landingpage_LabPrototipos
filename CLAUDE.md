@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Landing page for the Laboratorio de Prototipos of the Universidad Nacional Experimental del Táchira (UNET), Táchira, Venezuela. The page has two jobs: attract funding (partners, sponsors, grants) and sell the lab's services. Bilingual, Spanish first (`/es/`) and English (`/en/`). Deployed to GitHub Pages via GitHub Actions on push to `main` (`.github/workflows/deploy.yml`).
 
-**Status:** full one-page site built from the questionnaire the lab filled in (9 Dec 2026). It stays `noindex` until the lab approves it. Do not invent facts about the lab (services, equipment, projects, people, figures): every piece of copy must come from the lab. The logo is temporary; the official one and the workshop photos are still pending.
+**Status:** full one-page site built from the questionnaire the lab filled in (9 Dec 2026). It stays `noindex` until the lab approves it. Do not invent facts about the lab (services, equipment, projects, people, figures): every piece of copy must come from the lab. `public/logo.svg` is the lab's own logo, redrawn as a vector from the PNG they provided: do not recolor it, and place it on a white tile over dark backgrounds because its axes are black. The workshop photos are still pending.
 
 ## Commands
 
@@ -29,7 +29,7 @@ Work lands on `develop` and reaches `main` through a pull request; a push to `ma
 - `src/components/layout/` — `AppHeader` (logo, section links, language switch, collapsible menu under 1000 px) and `AppFooter`.
 - `src/components/sections/` — one component per section, composed in order by `pages/Home.vue`: hero with two actions (service / partner), about, research, projects, results, services, partners, team, join, contact. Section ids are Spanish in both locales (`SectionId` in `src/content/lab.ts`).
 - `src/lib/molecules.ts` — canvas animation behind the hero: drifting nodes that every ~21 s gather into the outline of Ocho, Angel's dog (`src/lib/dog.ts`, traced from a photo), and the word "Ocho" floating for 3 s at random. Keep it faint. It draws the outline over the hero's `.stage` element, stops off-screen and is a still frame under `prefers-reduced-motion`.
-- `src/components/illustrations/DevelopmentArt.vue` and `src/components/brand/LabLogo.vue` — inline SVG, no external images.
+- `src/components/illustrations/DevelopmentArt.vue` — inline SVG. `src/components/brand/LabLogo.vue` — `public/logo.svg`; `public/favicon.svg` and `public/apple-touch-icon.png` carry only its LP letters.
 - `src/content/lab.ts` — language-neutral data: emails, links, DOIs, ORCIDs, people, publications, last-updated date. DOIs and ORCIDs were checked against Crossref and ORCID; check any new one.
 - `src/components/sections/CtaBar.vue` — sentence plus button used to close a section. `TeamSection.vue` is a native scroll-snap carousel (3, 2 or 1 cards) that `src/lib/carousel.ts` advances every 4 s; it must keep its pause button and stop on hover, focus, touch, an open bio and `prefers-reduced-motion`; people without `bio` in the dictionaries show `team.pending`.
 - `src/style.css` — palette tokens (blues and white only), Archivo as the single typeface, centred headings.

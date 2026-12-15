@@ -2,7 +2,7 @@
 
 Landing page del Laboratorio de Prototipos de la Universidad Nacional Experimental del Táchira (UNET), Táchira, Venezuela. Construida con Vue 3, TypeScript y Vite, prerenderizada con vite-ssg. Bilingüe (ES/EN), con el español como idioma por defecto.
 
-**Estado:** página completa con el contenido del cuestionario del laboratorio, a la espera de su aprobación. Lleva `noindex` hasta entonces (ver «Publicar el sitio definitivo»). El logotipo es temporal.
+**Estado:** página completa con el contenido del cuestionario del laboratorio, a la espera de su aprobación. Lleva `noindex` hasta entonces (ver «Publicar el sitio definitivo»). El logotipo (`public/logo.svg`) es el del laboratorio, redibujado en vectorial a partir de su PNG.
 
 ## Requisitos
 
