@@ -24,7 +24,7 @@ const es = {
   hero: {
     title: 'Convertimos ideas en prototipos que funcionan',
     lead: 'Unimos tecnologías emergentes, como la inteligencia artificial, con diseño mecánico, electrónica y robótica para resolver retos reales de la industria y la academia.',
-    service: 'Solicitar un servicio',
+    service: 'Cuéntanos tu necesidad',
     partner: 'Apoyar un proyecto',
   },
   about: {
@@ -124,7 +124,7 @@ const es = {
       { title: 'Soluciones basadas en IA', kind: 'Consultoría y desarrollo', items: ['Agentes de IA', 'Analítica de datos'] },
       { title: 'Mecanizado', kind: 'Taller', items: ['Torno', 'Fresadora', 'Cepilladora'] },
     ],
-    cta: { title: '¿Tu reto no está en la lista?', text: 'Cuéntanos qué necesitas resolver y buscamos juntos la solución.', action: 'Solicitar un servicio' },
+    cta: { title: '¿Tu reto no está en la lista?', text: 'Cuéntanos qué necesitas resolver y buscamos juntos la solución.', action: 'Cuéntanos tu necesidad' },
   },
   partners: {
     title: 'Impulsa la tecnología que se hace en el Táchira',
