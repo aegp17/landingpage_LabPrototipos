@@ -110,7 +110,7 @@ const es = {
     title: 'De tu idea a la pieza terminada',
     lead: 'Diseñamos, automatizamos y fabricamos para empresas, instituciones y emprendedores.',
     groups: [
-      { title: 'Diseño mecánico', kind: 'Asesoría', items: ['Análisis de esfuerzos', 'Síntesis de mecanismos', 'Diseño de máquinas', 'Digitalización de planos'] },
+      { title: 'Diseño mecánico', kind: 'Consultoría', items: ['Análisis de esfuerzos', 'Síntesis de mecanismos', 'Diseño de máquinas', 'Digitalización de planos'] },
       {
         title: 'Automatización',
         kind: 'Consultoría y desarrollo',
@@ -118,10 +118,10 @@ const es = {
       },
       {
         title: 'Robótica',
-        kind: 'Asesoría y desarrollo',
+        kind: 'Consultoría y desarrollo',
         items: ['Automatización con robots', 'Selección de robots industriales', 'Modelado de estructuras robóticas con elementos flexibles'],
       },
-      { title: 'Soluciones basadas en IA', kind: 'Desarrollo', items: ['Agentes de IA', 'Analítica de datos'] },
+      { title: 'Soluciones basadas en IA', kind: 'Consultoría y desarrollo', items: ['Agentes de IA', 'Analítica de datos'] },
       { title: 'Mecanizado', kind: 'Taller', items: ['Torno', 'Fresadora', 'Cepilladora'] },
     ],
     cta: { title: '¿Tu reto no está en la lista?', text: 'Cuéntanos qué necesitas resolver y buscamos juntos la solución.', action: 'Solicitar un servicio' },
@@ -146,6 +146,10 @@ const es = {
     pending: 'Bio en construcción.',
     previous: 'Anterior',
     next: 'Siguiente',
+    pause: 'Pausar el carrusel',
+    play: 'Reanudar el carrusel',
+    more: 'Leer más',
+    less: 'Leer menos',
     cta: { text: 'Pon a este equipo a trabajar en tu proyecto.', action: 'Hablar con el equipo' },
     people: {
       jesus: {

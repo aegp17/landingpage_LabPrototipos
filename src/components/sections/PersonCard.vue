@@ -7,6 +7,12 @@ const props = defineProps<{ person: PersonKey }>()
 
 const { t } = useI18n()
 const data = computed(() => people[props.person])
+const bio = computed(() => {
+  const text = copy.value.bio
+  if (!text) return { first: t.value.team.pending, rest: '' }
+  const end = text.indexOf('. ') + 1
+  return { first: text.slice(0, end), rest: text.slice(end + 1) }
+})
 const copy = computed<{ role: string; bio?: string; tags?: string[] }>(() => t.value.team.people[props.person])
 </script>
 
@@ -16,7 +22,11 @@ const copy = computed<{ role: string; bio?: string; tags?: string[] }>(() => t.v
     <div>
       <h3>{{ data.name }}</h3>
       <p class="role">{{ copy.role }}</p>
-      <p class="bio">{{ copy.bio ?? t.team.pending }}</p>
+      <p class="bio">{{ bio.first }}</p>
+      <details v-if="bio.rest">
+        <summary class="link"><span class="more">{{ t.team.more }}</span><span class="less">{{ t.team.less }}</span></summary>
+        <p class="bio">{{ bio.rest }}</p>
+      </details>
       <ul v-if="copy.tags" class="tags">
         <li v-for="tag in copy.tags" :key="tag">{{ tag }}</li>
       </ul>
@@ -67,6 +77,28 @@ h3 {
   color: var(--muted);
   font-size: 0.98rem;
   line-height: 1.5;
+}
+
+summary {
+  width: fit-content;
+  margin-top: 0.5rem;
+  font-size: 0.98rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker,
+.less,
+[open] .more {
+  display: none;
+}
+
+[open] .less {
+  display: inline;
+}
+
+details .bio {
+  margin-top: 0.5rem;
 }
 
 .tags {

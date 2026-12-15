@@ -1,55 +1,42 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 import CtaBar from './CtaBar.vue'
 import PersonCard from './PersonCard.vue'
 import type { PersonKey } from '../../content/lab'
 import { useI18n } from '../../i18n'
+import { startCarousel } from '../../lib/carousel'
 
 const { t } = useI18n()
 const order: PersonKey[] = ['jesus', 'franklyn', 'marcel', 'grecia', 'angel']
-const track = useTemplateRef<HTMLElement>('track')
-const atStart = ref(true)
-const atEnd = ref(false)
-let observer: ResizeObserver | undefined
-
-function update() {
-  const el = track.value
-  if (!el) return
-  atStart.value = el.scrollLeft < 4
-  atEnd.value = el.scrollLeft + el.clientWidth > el.scrollWidth - 4
-}
-
-function move(direction: 1 | -1) {
-  const el = track.value
-  const card = el?.firstElementChild as HTMLElement | null
-  if (!el || !card) return
-  const gap = parseFloat(getComputedStyle(el).columnGap)
-  el.scrollBy({ left: direction * (card.offsetWidth + gap) })
-}
+const carousel = useTemplateRef<HTMLElement>('carousel')
+let stop = () => {}
 
 onMounted(() => {
-  if (!track.value) return
-  observer = new ResizeObserver(update)
-  observer.observe(track.value)
+  if (carousel.value) stop = startCarousel(carousel.value)
 })
 
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => stop())
 </script>
 
 <template>
   <section id="equipo" class="section">
     <div class="wrap">
       <h2>{{ t.team.title }}</h2>
-      <div ref="track" class="track" role="region" :aria-label="t.team.title" tabindex="0" @scroll.passive="update">
-        <PersonCard v-for="person in order" :key="person" :person="person" class="card" />
-      </div>
-      <div class="controls">
-        <button type="button" :aria-label="t.team.previous" :disabled="atStart" @click="move(-1)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
-        </button>
-        <button type="button" :aria-label="t.team.next" :disabled="atEnd" @click="move(1)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
-        </button>
+      <div ref="carousel" class="carousel">
+        <div class="track" role="region" :aria-label="t.team.title" tabindex="0">
+          <PersonCard v-for="person in order" :key="person" :person="person" class="card" />
+        </div>
+        <div class="controls">
+          <button type="button" :aria-label="t.team.previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+          </button>
+          <button type="button" class="toggle" :aria-label="t.team.pause" :data-pause="t.team.pause" :data-play="t.team.play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M9 6.5v11M15 6.5v11" /><path class="play" d="M9 6.5 17 12l-8 5.5Z" /></svg>
+          </button>
+          <button type="button" :aria-label="t.team.next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+          </button>
+        </div>
       </div>
       <CtaBar :text="t.team.cta.text" :action="t.team.cta.action" topic="service" />
     </div>
@@ -57,21 +44,17 @@ onBeforeUnmount(() => observer?.disconnect())
 </template>
 
 <style scoped>
-.section {
-  overflow-x: clip;
-}
-
 .track {
+  --shown: 3;
   display: flex;
   gap: 1rem;
-  margin: clamp(2rem, 4vw, 3rem) calc(50% - 50vw) 0;
-  padding-inline: max(1.25rem, calc(50vw - 35.75rem));
+  margin-top: clamp(2rem, 4vw, 3rem);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: max(1.25rem, calc(50vw - 35.75rem));
   scroll-behavior: smooth;
   scrollbar-width: none;
+  border-radius: var(--radius);
 }
 
 .track::-webkit-scrollbar {
@@ -79,7 +62,7 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 
 .card {
-  flex: 0 0 min(26rem, 84vw);
+  flex: 0 0 calc((100% - (var(--shown) - 1) * 1rem) / var(--shown));
   scroll-snap-align: start;
 }
 
@@ -102,13 +85,8 @@ button {
   cursor: pointer;
 }
 
-button:hover:not(:disabled) {
+button:hover {
   background: var(--sky);
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: default;
 }
 
 svg {
@@ -118,6 +96,27 @@ svg {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.play,
+.paused .bars {
+  display: none;
+}
+
+.paused .play {
+  display: block;
+}
+
+@media (max-width: 1000px) {
+  .track {
+    --shown: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .track {
+    --shown: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

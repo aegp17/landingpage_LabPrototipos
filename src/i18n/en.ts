@@ -112,7 +112,7 @@ const en: Dictionary = {
     title: 'From your idea to the finished part',
     lead: 'We design, automate and manufacture for companies, institutions and entrepreneurs.',
     groups: [
-      { title: 'Mechanical design', kind: 'Advice', items: ['Stress analysis', 'Mechanism synthesis', 'Machine design', 'Digitisation of drawings'] },
+      { title: 'Mechanical design', kind: 'Consulting', items: ['Stress analysis', 'Mechanism synthesis', 'Machine design', 'Digitisation of drawings'] },
       {
         title: 'Automation',
         kind: 'Consulting and development',
@@ -120,10 +120,10 @@ const en: Dictionary = {
       },
       {
         title: 'Robotics',
-        kind: 'Advice and development',
+        kind: 'Consulting and development',
         items: ['Automation with robots', 'Selection of industrial robots', 'Modelling of robotic structures with flexible elements'],
       },
-      { title: 'AI-based solutions', kind: 'Development', items: ['AI agents', 'Data analytics'] },
+      { title: 'AI-based solutions', kind: 'Consulting and development', items: ['AI agents', 'Data analytics'] },
       { title: 'Machining', kind: 'Workshop', items: ['Lathe', 'Milling machine', 'Shaper'] },
     ],
     cta: { title: 'Is your challenge not on the list?', text: 'Tell us what you need to solve and we will look for the solution together.', action: 'Request a service' },
@@ -148,6 +148,10 @@ const en: Dictionary = {
     pending: 'Bio under construction.',
     previous: 'Previous',
     next: 'Next',
+    pause: 'Pause the carousel',
+    play: 'Resume the carousel',
+    more: 'Read more',
+    less: 'Read less',
     cta: { text: 'Put this team to work on your project.', action: 'Talk to the team' },
     people: {
       jesus: {
