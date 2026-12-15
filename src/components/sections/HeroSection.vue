@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
-import { contactTopic } from '../../composables'
+import { prepareContact } from '../../composables'
 import { useI18n } from '../../i18n'
 import { startMolecules } from '../../lib/molecules'
 import { homePath } from '../../seo/site'
@@ -29,10 +29,10 @@ onBeforeUnmount(() => stop())
         <h1>{{ t.hero.title }}</h1>
         <p class="lead">{{ t.hero.lead }}</p>
         <div class="actions">
-          <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn service" @click="contactTopic = 'service'">
+          <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn service" @click="prepareContact('service')">
             {{ t.hero.service }}
           </router-link>
-          <router-link :to="{ path: homePath(locale), hash: '#alianzas' }" class="btn partner" @click="contactTopic = 'partner'">
+          <router-link :to="{ path: homePath(locale), hash: '#alianzas' }" class="btn partner" @click="prepareContact('partner')">
             {{ t.hero.partner }}
           </router-link>
         </div>

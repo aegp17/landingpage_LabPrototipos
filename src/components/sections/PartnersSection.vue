@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { contactTopic } from '../../composables'
+import { prepareContact } from '../../composables'
 import { useI18n } from '../../i18n'
 import { homePath } from '../../seo/site'
 
@@ -14,7 +14,7 @@ const { locale, t } = useI18n()
         <article v-for="w in t.partners.ways" :key="w.title">
           <h3>{{ w.title }}</h3>
           <p>{{ w.text }}</p>
-          <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn" @click="contactTopic = 'partner'">
+          <router-link :to="{ path: homePath(locale), hash: '#contacto' }" class="btn" @click="prepareContact('partner')">
             {{ w.action }}
           </router-link>
         </article>

@@ -172,7 +172,8 @@ const en: Dictionary = {
   join: {
     title: 'Learn by building',
     apply: 'Apply',
-    applySubject: 'Application',
+    applyMessage: 'I want to apply for:',
+    motivation: 'My motivation: ',
     lead: 'For UNET students with a grade average above 6.0.',
     labels: { who: 'Who', when: 'Deadline', how: 'What to send' },
     openings: [
@@ -180,23 +181,22 @@ const en: Dictionary = {
         title: 'Undergraduate thesis project',
         who: 'Mechanical, electronic or computer engineering, with the 8th semester completed',
         when: 'Open all year',
-        how: 'Cover letter, academic record and short CV',
+        how: 'Cover letter, academic transcript and short CV',
       },
       {
         title: 'Robotics research group',
         who: 'Mechanical, electronic or computer engineering, with the 3rd semester completed',
         when: 'Until the first week of each semester',
-        how: 'Cover letter and academic record',
+        how: 'Cover letter and academic transcript',
       },
       {
         title: 'Machining research group',
         who: 'Mechanical engineering, with the 3rd semester completed',
         when: 'Until the first week of each semester',
-        how: 'Cover letter and academic record',
+        how: 'Cover letter and academic transcript',
       },
     ],
-    send: 'Send your documents to',
-    other: 'None of these fit? Send a cover letter to the same address.',
+    send: 'Apply and write your motivation in the form.',
   },
   contact: {
     title: 'Tell us your idea',

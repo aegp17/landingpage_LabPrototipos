@@ -33,7 +33,7 @@ Work lands on `develop` and reaches `main` through a pull request; a push to `ma
 - `src/content/lab.ts` — language-neutral data: emails, links, DOIs, ORCIDs, people, publications, last-updated date. DOIs and ORCIDs were checked against Crossref and ORCID; check any new one.
 - `src/components/sections/CtaBar.vue` — sentence plus button used to close a section. `TeamSection.vue` is a native scroll-snap carousel (3, 2 or 1 cards) that `src/lib/carousel.ts` advances every 4 s; it must keep its pause button and stop on hover, focus, touch, an open bio and `prefers-reduced-motion`; people without `bio` in the dictionaries show `team.pending`.
 - `src/style.css` — palette tokens (blues and white only), Archivo as the single typeface, centred headings.
-- `src/composables.ts` — `contactTopic`, shared so that every call to action preselects the subject in the contact form.
+- `src/composables.ts` — `prepareContact(topic, message)`, used by every call to action to preselect the subject and, for openings, start the message; it never overwrites what the visitor typed.
 - `src/i18n/` — `useI18n()` derives the locale from the route path (`/en/…` is English, anything else Spanish). `es.ts` defines the `Dictionary` type and `en.ts` must satisfy it, so both dictionaries keep the same keys. All user-facing copy comes from the dictionaries; do not hardcode strings in components.
 - `src/seo/` — `site.ts` holds `SITE_URL`, `INDEXABLE` and path helpers; `head.ts` exposes `useRouteHead()`, which sets title, description, canonical, hreflang (`es`, `en`, `x-default` → `es`), Open Graph and the robots meta for a page.
 

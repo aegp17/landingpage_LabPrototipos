@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { CONTACT_EMAIL } from '../../content/lab'
+import { prepareContact } from '../../composables'
 import { useI18n } from '../../i18n'
+import { homePath } from '../../seo/site'
 
-const { t } = useI18n()
-
-function applyUrl(title: string): string {
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${t.value.join.applySubject}: ${title}`)}`
-}
+const { locale, t } = useI18n()
 </script>
 
 <template>
@@ -25,12 +22,17 @@ function applyUrl(title: string): string {
             <dt>{{ t.join.labels.how }}</dt>
             <dd>{{ o.how }}</dd>
           </dl>
-          <a class="btn" :href="applyUrl(o.title)" :aria-label="`${t.join.apply}: ${o.title}`">{{ t.join.apply }}</a>
+          <router-link
+            :to="{ path: homePath(locale), hash: '#contacto' }"
+            class="btn"
+            :aria-label="`${t.join.apply}: ${o.title}`"
+            @click="prepareContact('join', `${t.join.applyMessage} ${o.title}.\n${t.join.motivation}`)"
+          >
+            {{ t.join.apply }}
+          </router-link>
         </article>
       </div>
-      <p class="send">
-        {{ t.join.send }} <a class="link" :href="`mailto:${CONTACT_EMAIL}`">{{ CONTACT_EMAIL }}</a>. {{ t.join.other }}
-      </p>
+      <p class="send">{{ t.join.send }}</p>
     </div>
   </section>
 </template>
