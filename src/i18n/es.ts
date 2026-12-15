@@ -28,10 +28,10 @@ const es = {
     partner: 'Apoyar un proyecto',
   },
   about: {
-    title: 'Del aula al prototipo',
+    title: 'De la academia a la industria',
     paragraphs: [
-      'En la formación universitaria y en el desarrollo tecnológico de la región suele haber una brecha entre los conceptos que se aprenden en el aula y los sistemas físicos que funcionan en un contexto real.',
-      'El laboratorio ofrece un espacio donde estudiantes, docentes e investigadores diseñan, construyen, prueban y validan prototipos, y desarrollan proyectos de investigación y vinculación. Así se fortalecen las competencias prácticas de los futuros ingenieros y se generan soluciones útiles para la academia, la industria y la comunidad.',
+      'Una idea demuestra su valor cuando se construye y se prueba. En el laboratorio convertimos el conocimiento de la universidad en sistemas que funcionan en condiciones reales.',
+      'Estudiantes, docentes e investigadores trabajan juntos en cada prototipo, desde el diseño hasta la validación. Así, la industria y la comunidad obtienen soluciones útiles, y los futuros ingenieros se forman resolviendo problemas reales.',
     ],
     facts: [
       { value: '1995', label: 'año de creación, en San Cristóbal, Táchira, Venezuela' },

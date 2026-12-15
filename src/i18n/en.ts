@@ -30,10 +30,10 @@ const en: Dictionary = {
     partner: 'Support a project',
   },
   about: {
-    title: 'From the classroom to the prototype',
+    title: 'From academia to industry',
     paragraphs: [
-      'In university education and in the region’s technological development there is often a gap between the concepts learned in class and physical systems that work in a real setting.',
-      'The lab offers a place where students, faculty and researchers design, build, test and validate prototypes, and carry out research and outreach projects. This strengthens the practical skills of future engineers and produces solutions that are useful to academia, industry and the community.',
+      'An idea proves its worth when it is built and tested. In the lab we turn university knowledge into systems that work in real conditions.',
+      'Students, faculty and researchers work together on every prototype, from design to validation. Industry and the community get useful solutions, and future engineers learn by solving real problems.',
     ],
     facts: [
       { value: '1995', label: 'year founded, in San Cristóbal, Táchira, Venezuela' },
