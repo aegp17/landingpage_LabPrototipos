@@ -23,7 +23,7 @@ watch(
     <div class="wrap bar">
       <router-link :to="homePath(locale)" class="brand">
         <LabLogo class="logo" />
-        <span>{{ t.header.brand }}</span>
+        <span>{{ t.header.brand }}<small>UNET</small></span>
       </router-link>
       <button type="button" class="toggle" :aria-expanded="open" aria-controls="site-nav" @click="open = !open">
         {{ t.header.menu }}
@@ -72,6 +72,13 @@ watch(
   gap: 0.65rem;
   font-weight: 600;
   line-height: 1.15;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
 .logo {

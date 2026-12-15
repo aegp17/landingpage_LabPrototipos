@@ -23,9 +23,9 @@ onBeforeUnmount(() => stop())
 <template>
   <section class="hero">
     <canvas ref="canvas" class="molecules" aria-hidden="true"></canvas>
-    <div class="wrap inner">
+    <div ref="stage" class="stage" aria-hidden="true"></div>
+    <div class="wrap">
       <div ref="copy" class="copy">
-        <p class="eyebrow">{{ t.hero.eyebrow }}</p>
         <h1>{{ t.hero.title }}</h1>
         <p class="lead">{{ t.hero.lead }}</p>
         <div class="actions">
@@ -37,7 +37,6 @@ onBeforeUnmount(() => stop())
           </router-link>
         </div>
       </div>
-      <div ref="stage" class="stage" aria-hidden="true"></div>
     </div>
   </section>
 </template>
@@ -46,8 +45,10 @@ onBeforeUnmount(() => stop())
 .hero {
   position: relative;
   overflow: hidden;
-  display: flex;
-  min-height: clamp(40rem, calc(100svh - 4rem), 50rem);
+  display: grid;
+  align-items: center;
+  min-height: clamp(30rem, 70svh, 38rem);
+  padding-block: 4rem;
   background: var(--accent);
   color: var(--surface);
 }
@@ -59,33 +60,30 @@ onBeforeUnmount(() => stop())
   height: 100%;
 }
 
-.inner {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 2rem;
-  padding-block: clamp(3rem, 9vh, 6rem) 2.5rem;
+.stage {
+  position: absolute;
+  inset: 1.5rem 1.25rem;
 }
 
 .copy {
+  position: relative;
+  max-width: 46rem;
+  margin-inline: auto;
   text-align: center;
 }
 
-.eyebrow {
-  font-weight: 500;
-  color: var(--mist);
-}
-
 h1 {
-  margin-top: 0.9rem;
+  max-width: 24ch;
+  margin-inline: auto;
   font-weight: 650;
-  font-size: clamp(2.6rem, 7vw, 5.2rem);
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
 }
 
 .lead {
-  max-width: 40rem;
+  max-width: 36rem;
+  margin-top: 1.2rem;
   color: #e6efff;
 }
 
@@ -112,9 +110,5 @@ h1 {
 
 .btn:focus-visible {
   outline-color: var(--surface);
-}
-
-.stage {
-  min-height: 13rem;
 }
 </style>

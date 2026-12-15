@@ -125,6 +125,7 @@ export function startMolecules(canvas: HTMLCanvasElement, stage: HTMLElement, av
       return { x: n.x + (gx - n.x) * f, y: n.y + (gy - n.y) * f, f }
     })
 
+    const soft = Math.min(1, Math.max(0.5, box.size / 760))
     ctx!.clearRect(0, 0, width, height)
     ctx!.lineWidth = 1
     const reach = Math.min(120, width * 0.2)
@@ -144,7 +145,7 @@ export function startMolecules(canvas: HTMLCanvasElement, stage: HTMLElement, av
     for (const [a, b] of edges) {
       const f = Math.min(pos[a].f, pos[b].f)
       if (f < 0.5) continue
-      ctx!.strokeStyle = `rgba(255,255,255,${(f - 0.5) * 0.6})`
+      ctx!.strokeStyle = `rgba(255,255,255,${(f - 0.5) * 0.5 * soft})`
       ctx!.beginPath()
       ctx!.moveTo(pos[a].x, pos[a].y)
       ctx!.lineTo(pos[b].x, pos[b].y)
@@ -152,7 +153,7 @@ export function startMolecules(canvas: HTMLCanvasElement, stage: HTMLElement, av
     }
     pos.forEach((p, i) => {
       const eye = nodes[i].target >= firstEye
-      ctx!.fillStyle = `rgba(255,255,255,${0.3 + p.f * 0.14})`
+      ctx!.fillStyle = `rgba(255,255,255,${0.3 + p.f * (0.36 * soft - 0.3)})`
       ctx!.beginPath()
       ctx!.arc(p.x, p.y, nodes[i].r + (eye ? p.f * 2 : 0), 0, Math.PI * 2)
       ctx!.fill()
