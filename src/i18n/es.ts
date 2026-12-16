@@ -164,10 +164,14 @@ const es = {
       },
       marcel: {
         role: 'Investigador',
-        bio: 'Ingeniero electrónico por la UNET, magíster en gerencia de proyectos de investigación y desarrollo por la Universidad Rafael Belloso Chacín y doctor en Ciencias Aplicadas por la Universidad de Los Andes. Durante 13 años trabajó en la industria petrolera como integrador de sistemas de automatización industrial y supervisor de mantenimiento de la plataforma SCADA. Investiga en robótica, automatización industrial e inteligencia artificial, con publicaciones sobre control bioinspirado de microrredes eléctricas.',
-        tags: ['Robótica', 'Automatización industrial', 'SCADA', 'Inteligencia artificial', 'Microrredes'],
+        bio: 'Marcel Simeón García Medina es Ingeniero Electrónico por la UNET, Magíster en Gerencia de Proyectos de Investigación y Desarrollo por la URBE y Doctor en Ciencias Aplicadas por la Universidad de Los Andes (ULA). Es profesor de control industrial e investigador del Laboratorio de Prototipos de la UNET. Posee amplia experiencia en el sector petrolero (PDVSA), automatización industrial y tecnologías de la información. Autor de publicaciones científicas internacionales y árbitro para IEEE y Springer Nature. Sus líneas de investigación incluyen robótica educativa, inteligencia artificial distribuida, sistemas multiagente, control emergente, sistemas energéticos y gestión del conocimiento.',
+        tags: ['Robótica educativa', 'IA distribuida', 'Sistemas multiagente', 'Control emergente', 'Sistemas energéticos', 'Automatización industrial'],
       },
-      grecia: { role: 'Ingeniero técnico' },
+      grecia: {
+        role: 'Supervisora del Taller Anexo',
+        bio: 'Ingeniero mecánico egresada de la UNET, con un diplomado en Docencia Universitaria de la Universidad Pedagógica Experimental Libertador (UPEL) y formación en mecanizado CNC del INCES. Su trayectoria profesional se centra en el mecanizado convencional y CNC. Forma parte del equipo del Decanato de Investigación como supervisora del Taller Anexo del Laboratorio de Prototipos. Es también tutora de los semilleros de investigación en mecanizado, que abarcan el manejo de máquinas herramientas, metrología, ajustes y diseño. Con un enfoque práctico, guía a los estudiantes en la elaboración de piezas y componentes que cubren necesidades reales y en mejoras operativas del propio taller, y fomenta así la innovación y la resolución de problemas.',
+        tags: ['Mecanizado CNC', 'Mecanizado convencional', 'Metrología', 'Máquinas herramientas', 'Docencia'],
+      },
       angel: {
         role: 'Investigador invitado',
         bio: 'Especialista en inteligencia artificial y robótica con experiencia en desarrollo de software, DevOps y liderazgo de producto. Diseña soluciones tecnológicas escalables que resuelven problemas reales de negocio, combinando arquitectura técnica y visión estratégica. Apasionado por la tecnología y el bienestar animal.',
