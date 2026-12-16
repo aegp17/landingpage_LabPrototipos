@@ -166,10 +166,14 @@ const en: Dictionary = {
       },
       marcel: {
         role: 'Researcher',
-        bio: 'Electronic engineer from UNET with a master’s degree in research and development project management from Rafael Belloso Chacín University and a PhD in Applied Sciences from Universidad de Los Andes. Worked for 13 years in the oil industry as an integrator of industrial automation systems and maintenance supervisor of the SCADA platform. Research covers robotics, industrial automation and artificial intelligence, with publications on bio-inspired control of microgrids.',
-        tags: ['Robotics', 'Industrial automation', 'SCADA', 'Artificial intelligence', 'Microgrids'],
+        bio: 'Marcel Simeón García Medina is an Electronic Engineer from UNET, with a Master’s degree in Research and Development Project Management from URBE and a PhD in Applied Sciences from Universidad de Los Andes (ULA). Professor of industrial control and researcher at the Laboratorio de Prototipos, UNET. Extensive experience in the oil sector (PDVSA), industrial automation and information technology. Author of international scientific publications and reviewer for IEEE and Springer Nature. Research lines include educational robotics, distributed artificial intelligence, multi-agent systems, emergent control, energy systems and knowledge management.',
+        tags: ['Educational robotics', 'Distributed AI', 'Multi-agent systems', 'Emergent control', 'Energy systems', 'Industrial automation'],
       },
-      grecia: { role: 'Technical engineer' },
+      grecia: {
+        role: 'Annex Workshop Supervisor',
+        bio: 'Mechanical engineer from UNET, with a diploma in University Teaching from Universidad Pedagógica Experimental Libertador (UPEL) and training in CNC machining from INCES. Professional career focused on conventional and CNC machining. Member of the UNET Research Office team as supervisor of the annex workshop of the Laboratorio de Prototipos. Also tutors the machining research groups, which cover machine tools, metrology, fits and design. With a hands-on approach, guides students in making parts and components that meet real needs and in improving the workshop itself, encouraging innovation and problem solving.',
+        tags: ['CNC machining', 'Conventional machining', 'Metrology', 'Machine tools', 'Teaching'],
+      },
       angel: {
         role: 'Guest researcher',
         bio: 'Specialist in artificial intelligence and robotics with experience in software development, DevOps and product leadership. Designs scalable technology solutions that solve real business problems, combining technical architecture and strategic vision. Passionate about technology and animal welfare.',
