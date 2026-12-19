@@ -138,3 +138,16 @@ export const people = {
 } as const
 
 export type PersonKey = keyof typeof people
+
+export const gallery = [
+  { key: 'taller-torno', full: true },
+  { key: 'robots-rover', full: false },
+  { key: 'robot-estudiante', full: false },
+  { key: 'taller-fresadora', full: true },
+  { key: 'equipo-computadoras', full: false },
+  { key: 'taller-prensa', full: true },
+  { key: 'competencias', full: false },
+  { key: 'taller-tornos', full: true },
+] as const
+
+export type GalleryKey = (typeof gallery)[number]['key']

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Landing page for the Laboratorio de Prototipos of the Universidad Nacional Experimental del Táchira (UNET), Táchira, Venezuela. The page has two jobs: attract funding (partners, sponsors, grants) and sell the lab's services. Bilingual, Spanish first (`/es/`) and English (`/en/`). Deployed to GitHub Pages via GitHub Actions on push to `main` (`.github/workflows/deploy.yml`).
 
-**Status:** full one-page site built from the questionnaire the lab filled in (9 Dec 2026). It stays `noindex` until the lab approves it. Do not invent facts about the lab (services, equipment, projects, people, figures): every piece of copy must come from the lab. `public/logo.svg` is the lab's own logo, redrawn as a vector from the PNG they provided: do not recolor it, and place it on a white tile over dark backgrounds because its axes are black. The workshop photos are still pending.
+**Status:** full one-page site built from the questionnaire the lab filled in (9 Dec 2026). It stays `noindex` until the lab approves it. Do not invent facts about the lab (services, equipment, projects, people, figures): every piece of copy must come from the lab. `public/logo.svg` is the lab's own logo, redrawn as a vector from the PNG they provided: do not recolor it, and place it on a white tile over dark backgrounds because its axes are black. The gallery (`GallerySection.vue`, list in `gallery` in `src/content/lab.ts`) shows 8 of the 21 photos the lab sent, retouched locally with Core Image and served from `public/gallery/` as WebP without metadata: `<key>.webp` (800 px) and, when the original was large, `<key>-full.webp` (1600 px) for the viewer.
 
 ## Commands
 
