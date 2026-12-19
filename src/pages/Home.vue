@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import AboutSection from '../components/sections/AboutSection.vue'
 import ContactSection from '../components/sections/ContactSection.vue'
+import GallerySection from '../components/sections/GallerySection.vue'
 import HeroSection from '../components/sections/HeroSection.vue'
 import JoinSection from '../components/sections/JoinSection.vue'
 import PartnersSection from '../components/sections/PartnersSection.vue'
@@ -35,6 +36,7 @@ useRouteHead(
     <ProjectsSection />
     <ResultsSection />
     <ServicesSection />
+    <GallerySection />
     <PartnersSection />
     <TeamSection />
     <JoinSection />
